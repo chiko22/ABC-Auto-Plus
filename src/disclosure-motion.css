@@ -1,0 +1,73 @@
+/* Shared, progressive disclosure motion. Keep native controls and reduced-motion fallback. */
+@media (prefers-reduced-motion:no-preference) {
+ :root { --disclosure-time:220ms; --disclosure-ease:cubic-bezier(.2,.75,.25,1); }
+ #source-dropdown {
+  opacity:1; clip-path:inset(0);
+  transition:opacity var(--disclosure-time) var(--disclosure-ease),
+    clip-path var(--disclosure-time) var(--disclosure-ease),
+    display var(--disclosure-time) allow-discrete;
+ }
+ #source-dropdown[hidden] { opacity:0; clip-path:inset(0 0 9% 0); pointer-events:none; }
+ @starting-style { #source-dropdown:not([hidden]) { opacity:0; clip-path:inset(0 0 9% 0); } }
+ .mega-menu-inner { animation:disclosure-content var(--disclosure-time) var(--disclosure-ease) both; }
+ .source-categories button svg,.source-categories a[data-used-catalog] svg,.review-copy summary::after {
+  transition:rotate var(--disclosure-time) var(--disclosure-ease),margin-top var(--disclosure-time) var(--disclosure-ease);
+ }
+ /* Native details: animate intrinsic height, without measuring the children. */
+ @supports selector(details::details-content) and (interpolate-size:allow-keywords) {
+  #root details { interpolate-size:allow-keywords; }
+  #root details::details-content {
+   height:0; opacity:0; overflow:clip;
+   transition:height var(--disclosure-time) var(--disclosure-ease),
+     opacity var(--disclosure-time) ease,
+     content-visibility var(--disclosure-time) allow-discrete;
+  }
+  #root details[open]::details-content { height:auto; opacity:1; }
+ }
+ /* Hidden panels keep their DOM briefly for a smooth exit; inert blocks interaction immediately. */
+ :is(#compare-picker-fields,#express-credit-fields,#express-trade-fields) {
+  interpolate-size:allow-keywords; height:auto; opacity:1; overflow:clip;
+  transition:height var(--disclosure-time) var(--disclosure-ease),
+    opacity var(--disclosure-time) ease,display var(--disclosure-time) allow-discrete;
+ }
+ :is(#compare-picker-fields,#express-credit-fields,#express-trade-fields)[hidden] { height:0; opacity:0; pointer-events:none; }
+ @starting-style {
+  :is(#compare-picker-fields,#express-credit-fields,#express-trade-fields):not([hidden]) { height:0; opacity:0; }
+ }
+ @media (max-width:660px) {
+  #selection-fields {
+   interpolate-size:allow-keywords;height:auto;opacity:1;overflow:clip;
+   transition:height var(--disclosure-time) var(--disclosure-ease),opacity var(--disclosure-time) ease,display var(--disclosure-time) allow-discrete;
+  }
+  #selection-fields.closed { height:0;opacity:0;pointer-events:none; }
+  @starting-style { #selection-fields:not(.closed) {height:0;opacity:0;} }
+ }
+ /* Initial reveal of newly shown list items, and native dialog entrances. */
+ :is(#collections-grid,#customer-reviews-grid,#taxi-credit-grid,#used-detail-spec-list)>* { opacity:1; transition:opacity var(--disclosure-time) ease; }
+ @starting-style { :is(#collections-grid,#customer-reviews-grid,#taxi-credit-grid,#used-detail-spec-list)>* { opacity:0; } }
+ #root dialog[open] { animation:disclosure-content var(--disclosure-time) var(--disclosure-ease) both; }
+ #root dialog[open]::backdrop { animation:disclosure-backdrop var(--disclosure-time) ease both; }
+ @keyframes disclosure-content { from {opacity:0;} to {opacity:1;} }
+ @keyframes disclosure-backdrop { from {opacity:0;} to {opacity:1;} }
+}
+/* Customizable native pickers where supported: unchanged select values, focus,
+   disabled states, keyboard behavior and original inset SVG. Older browsers
+   and forced-colors retain the platform's original picker. */
+@supports (appearance:base-select) and selector(select::picker(select)) {
+ @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  #root select:where(:not([multiple],[size]:not([size="1"]))) { appearance:base-select; display:flex; align-items:center; }
+  #root select:where(:not([multiple],[size]:not([size="1"])))::picker-icon { display:none; }
+  #root select::picker(select) {
+   appearance:base-select; color:#262626;background:#fff;border:1px solid #dedede;border-radius:7px;
+   box-shadow:0 8px 25px #26262624;padding:4px;max-height:min(320px,50dvh);overflow:auto;
+   opacity:0;translate:0 -5px;
+   transition:opacity var(--disclosure-time) var(--disclosure-ease),translate var(--disclosure-time) var(--disclosure-ease),
+    display var(--disclosure-time) allow-discrete,overlay var(--disclosure-time) allow-discrete;
+  }
+  #root select:open::picker(select) { opacity:1;translate:0 0; }
+  @starting-style { #root select:open::picker(select) { opacity:0;translate:0 -5px; } }
+  #root select option { padding:9px 10px;min-height:36px;border-radius:4px;white-space:normal;overflow-wrap:anywhere; }
+  #root select option:checked { background:#fff1f1;color:#990000; }
+  #root select option:is(:hover,:focus-visible) { background:#eff0f0;color:#262626; }
+ }
+}

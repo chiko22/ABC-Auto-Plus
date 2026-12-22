@@ -1,0 +1,63 @@
+.taxi-detail-page .taxi-detail-hero{background:#ededed}
+.taxi-detail-hero::before{inset:0 0 0 26%;opacity:.55;background-position:67% center;mask-image:linear-gradient(90deg,transparent,#000 46%)}
+.taxi-detail-hero .taxi-credit-hero-copy{max-width:min(61%,760px)}
+.taxi-detail-hero h1{font-size:clamp(43px,3.7vw,71px);letter-spacing:-.028em}
+.taxi-detail-hero h1 small{display:block;font-size:clamp(17px,1.75vw,31px);line-height:1.2;margin:12px 0}
+.taxi-detail-hero .express-pill{font-size:15px;border-radius:20px;padding:7px 14px}
+.taxi-detail-hero ul{margin-top:24px;max-width:470px}
+.taxi-detail-hero .taxi-credit-hero-car{bottom:13%;right:-6%;width:min(54vw,810px);max-width:67%;max-height:60%;object-fit:contain;object-position:center}
+.taxi-detail-hero:not(.taxi-detail-cutout) .taxi-credit-hero-car{width:min(50vw,695px);border-radius:20px;max-height:57%;object-fit:cover}
+.taxi-detail-page .taxi-credit-points{padding-bottom:47px}
+.taxi-detail-specs{scroll-margin-top:20px}
+.taxi-detail-specs h2,.taxi-detail-specs>p{text-align:center}
+.taxi-detail-specs>p{margin:10px auto 25px;max-width:685px;color:#515151;line-height:1.4}
+.taxi-detail-specs :is(.taxi-detail-config,.taxi-detail-more){background:#f4f4f4;border:1px solid #e8e8e8;border-radius:13px;margin-bottom:12px;overflow:hidden}
+.taxi-detail-specs summary{cursor:pointer;list-style:none;min-height:53px;padding:13px 54px 13px 20px;position:relative;overflow-wrap:anywhere}
+.taxi-detail-specs summary::-webkit-details-marker{display:none}
+.taxi-detail-specs summary::after{content:'+';display:grid;place-items:center;position:absolute;right:15px;top:11px;width:32px;height:32px;border-radius:50%;background:#fff;font-size:23px;font-weight:700;line-height:1;color:#a90000}
+.taxi-detail-specs details[open]>summary::after{content:'−'}
+.taxi-detail-config summary{display:grid;grid-template-columns:1.35fr 1fr 1fr;align-items:center;gap:10px;border-bottom:1px solid #e5e5e5}
+.taxi-detail-config summary strong{font-size:17px}
+.taxi-detail-config-body{display:grid;grid-template-columns:1fr 1.25fr .85fr;gap:21px;align-items:center;padding:24px}
+.taxi-detail-config-photo img{display:block;width:100%;height:145px;object-fit:contain}
+.taxi-detail-config-photo small{color:#535353;line-height:1.28}
+.taxi-detail-config dl{display:grid;gap:4px;margin:0;line-height:1.3}
+.taxi-detail-config dl>div{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:space-between;border-bottom:1px solid #ddd;padding:6px}
+.taxi-detail-config dt{color:#515151}
+.taxi-detail-config dd{margin:0;font-weight:750}
+.taxi-detail-actions{display:grid;gap:8px;text-align:center}
+.taxi-detail-actions .finance-red{display:grid;place-items:center;min-height:45px}
+.taxi-detail-actions .button{justify-content:center;padding:9px;min-height:45px;white-space:normal}
+.taxi-detail-guides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:15px 24px 30px}
+.taxi-detail-guides h3{font-size:18px;line-height:1.2}
+.taxi-detail-guides ul{padding-left:20px;margin-bottom:0;line-height:1.4}
+.taxi-detail-guides li::marker{color:#ca0100}
+.taxi-detail-guides li+li{margin-top:6px}
+.taxi-detail-more summary{font-weight:750}
+.taxi-detail-more>p{padding:5px 20px 12px;max-width:770px}
+.taxi-detail-more>a{display:inline-block;margin:0 20px 16px}
+.taxi-detail-back{display:inline-block;margin-top:10px}
+.taxi-detail-page .taxi-credit-compare{margin-top:44px}
+@media(max-width:1100px){
+ .taxi-detail-hero h1{font-size:clamp(32px,4.6vw,49px)}
+ .taxi-detail-hero .taxi-credit-hero-copy{max-width:69%}
+ .taxi-detail-hero .taxi-credit-hero-car{bottom:14%;right:-4%;max-width:61%}
+ .taxi-detail-config-body{grid-template-columns:1fr 1fr;gap:12px;padding:16px}
+ .taxi-detail-actions{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+}
+@media(max-width:660px){
+ .taxi-detail-hero .taxi-credit-hero-copy{max-width:100%}
+ .taxi-detail-hero h1{font-size:clamp(28px,7.25vw,41px);max-width:17ch}
+ .taxi-detail-hero h1 small{font-size:16px;margin-block:6px}
+ .taxi-detail-hero .express-pill{font-size:12px;padding:5px 9px;margin-top:3px}
+ .taxi-detail-hero ul{margin-top:154px}
+ .taxi-detail-hero .taxi-credit-hero-car,.taxi-detail-hero:not(.taxi-detail-cutout) .taxi-credit-hero-car{width:min(100%,310px);max-width:100%;max-height:125px;top:138px;right:0}
+ .taxi-detail-hero:not(.taxi-detail-cutout) .taxi-credit-hero-car{object-fit:contain;border-radius:8px}
+ .taxi-detail-hero::before{inset:8% 0 0;opacity:.3;mask-image:linear-gradient(180deg,transparent,#000 38%,transparent)}
+ .taxi-detail-page .taxi-credit-points{padding-bottom:32px}
+ .taxi-detail-specs summary{padding-left:12px}
+ .taxi-detail-config summary{grid-template-columns:minmax(0,1fr);gap:5px}
+ .taxi-detail-config-body,.taxi-detail-guides,.taxi-detail-actions{grid-template-columns:minmax(0,1fr)}
+ .taxi-detail-config-body,.taxi-detail-guides{padding:15px 12px}
+ .taxi-detail-actions{grid-column:auto}
+}

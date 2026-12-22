@@ -1,0 +1,34 @@
+/* Keep fragment geometry; only the descendants are animated. */
+.abc-home{display:contents}
+@media(prefers-reduced-motion:no-preference){
+ .abc-home .fig-hero.has-turn .fig-hero-front{animation:home-car-enter .52s cubic-bezier(.2,.7,.22,1) both}
+ .abc-home .fig-hero.has-turn :is(.fig-hero-rear,.fig-hero-third){animation:home-car-enter .42s cubic-bezier(.2,.7,.22,1) both;--car-step:18px}
+ .abc-home .fig-hero.has-turn .fig-hero-copy{animation:home-copy-enter .34s cubic-bezier(.22,.59,.25,1) both}
+ .abc-home .fig-hero-copy:focus-within{animation:none!important}
+ .abc-home .fig-hero.has-turn{--hero-toward:1;--car-step:32px}
+ .abc-home .fig-hero.has-turn[data-direction=previous]{--hero-toward:-1}
+ .abc-home .fig-hero-dots button::before{transition:width .18s ease-out,background-color .18s ease-out,border-color .18s ease-out}
+ .abc-home .fig-credit-car[data-chosen] img{animation:home-credit-photo .27s ease-out both}
+ .abc-home .fig-credit-split-line>span{transition:width .18s ease-out}
+}
+@keyframes home-car-enter{from{opacity:.28;translate:calc(var(--hero-toward) * var(--car-step)) 4px}to{opacity:1;translate:0 0}}
+@keyframes home-copy-enter{from{opacity:.55;translate:calc(var(--hero-toward) * 8px) 0}to{opacity:1;translate:0 0}}
+@keyframes home-credit-photo{from{opacity:.56;translate:0 5px}to{opacity:1;translate:0 0}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .abc-home :is(.showcase-card,.fig-special-card,.lower-blog-card,.front-collection){transition:translate .2s ease-out,box-shadow .2s ease-out}
+ .abc-home :is(.showcase-card,.fig-special-card,.lower-blog-card,.front-collection):hover{translate:0 -3px;box-shadow:0 12px 28px #282a3320}
+ .abc-home :is(.front-collection img,.lower-blog-image img){transition:scale .38s cubic-bezier(.2,.62,.2,1)}
+ .abc-home :is(.front-collection:hover img,.lower-blog-image:hover img){scale:1.035}
+ .abc-home .fig-hero-arrow svg{transition:translate .19s ease-out}
+ .abc-home .fig-hero-arrow.prev:hover svg{translate:-3px 0}
+ .abc-home .fig-hero-arrow.next:hover svg{translate:3px 0}
+}
+.showcase-compare-open.button{display:flex;margin-inline:auto;margin-top:14px;gap:9px}
+
+@media(prefers-reduced-motion:no-preference){
+ .abc-home [data-rail-enter]{animation:home-rail-art .3s cubic-bezier(.2,.6,.25,1)}
+ .abc-home [data-pane-enter]{animation:home-pane-copy .25s ease-out}
+ .abc-home .dealer-intro [role=tab]{transition:color .18s ease,border-color .18s ease}
+}
+@keyframes home-rail-art{from{opacity:.48;scale:1.025}to{opacity:1;scale:1}}
+@keyframes home-pane-copy{from{opacity:.65;translate:0 5px}to{opacity:1;translate:0 0}}

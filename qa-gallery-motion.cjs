@@ -1,0 +1,45 @@
+const assert=require('node:assert/strict')
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
+const {resolve}=require('node:path'),{pathToFileURL}=require('node:url')
+const url=pathToFileURL(resolve(process.env.QA_DIST||'dist','index.html')).href
+;(async()=>{
+ const b=await chromium.launch(process.env.CHROMIUM_BIN?{executablePath:process.env.CHROMIUM_BIN}:{})
+ try{
+  const p=await b.newPage({viewport:{width:1920,height:900},offline:true,reducedMotion:'no-preference',hasTouch:true})
+  const errors=[];p.on('pageerror',e=>errors.push(e.message))
+  const gallery=p.locator('.abc-contacts-gallery'),photo=gallery.locator('.abc-contacts-photo'),image=photo.locator('img')
+  const next=gallery.getByRole('button',{name:'Следующий кадр'}),prev=gallery.getByRole('button',{name:'Предыдущий кадр'})
+  const scale=()=>image.evaluate(e=>new DOMMatrixReadOnly(getComputedStyle(e).transform).a)
+  const settled=async(value)=>{await p.waitForFunction(v=>Math.abs(new DOMMatrixReadOnly(getComputedStyle(document.querySelector('.abc-contacts-photo img')).transform).a-v)<0.0001,value)}
+  const frame=async label=>{assert.equal(await gallery.getByRole('button',{name:label,exact:true}).getAttribute('aria-pressed'),'true');assert.match(await gallery.locator('figcaption').innerText(),new RegExp(label))}
+  for(const width of [1920,768,320]){
+   await p.setViewportSize({width,height:900})
+   await p.goto(url+'#/contacts');await p.reload();await gallery.waitFor()
+   await image.scrollIntoViewIfNeeded();await image.evaluate(e=>e.decode())
+   const before=await photo.boundingBox();assert.equal(await scale(),1)
+   await next.click()
+   await frame('Левая часть зала')
+   await p.waitForFunction(()=>{const s=new DOMMatrixReadOnly(getComputedStyle(document.querySelector('.abc-contacts-photo img')).transform).a;return s>1.005&&s<1.295})
+   await settled(1.3)
+   await p.waitForFunction(()=>getComputedStyle(document.querySelector('.abc-contacts-photo img')).objectPosition==='0% 50%')
+   await gallery.getByRole('button',{name:'Правая часть зала',exact:true}).tap()
+   await frame('Правая часть зала')
+   await p.waitForFunction(()=>getComputedStyle(document.querySelector('.abc-contacts-photo img')).objectPosition==='100% 50%')
+   await next.click();await frame('Общий план зала')
+   await settled(1)
+   await prev.press('ArrowLeft');await frame('Правая часть зала');await settled(1.3)
+   await next.evaluate(e=>{e.click();e.click();e.click()})
+   await frame('Центр зала');await settled(1.2)
+   const after=await photo.boundingBox()
+   assert.deepEqual([after.width,after.height],[before.width,before.height])
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
+   console.log(width+' px: animated pan/zoom, arrows, wrap, dots, keyboard and rapid clicks')
+  }
+  await p.emulateMedia({reducedMotion:'reduce'})
+  await gallery.getByRole('button',{name:'Общий план зала',exact:true}).click()
+  assert.equal(await image.evaluate(e=>getComputedStyle(e).transitionDuration),'0s')
+  assert.equal(await scale(),1)
+  assert.deepEqual(errors,[])
+  console.log('PASS: reduced motion, stable geometry and offline gallery')
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

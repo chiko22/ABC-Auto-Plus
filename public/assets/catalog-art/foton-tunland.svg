@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 345">
+ <title>Foton Tunland — схематичная иллюстрация кузова</title>
+ <defs>
+  <linearGradient id="paint" x2=".15" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff"/><stop offset=".37" stop-color="#354450"/><stop offset=".72" stop-color="#354450"/><stop offset="1" stop-color="#151821"/></linearGradient>
+  <linearGradient id="glass" x2="0.15" y2="1"><stop stop-color="#a7bdcb"/><stop offset=".45" stop-color="#3b535e"/><stop offset=".88" stop-color="#16222b"/></linearGradient>
+  <linearGradient id="rim" x1="0" x2="1" y2="1"><stop stop-color="#f9fafb"/><stop offset=".5" stop-color="#a5b0bc"/><stop offset="1" stop-color="#616c78"/></linearGradient>
+  <radialGradient id="tire"><stop offset=".5" stop-color="#11151c"/><stop offset=".82" stop-color="#2b313a"/><stop offset="1" stop-color="#0e1117"/></radialGradient>
+  <radialGradient id="shadow"><stop stop-color="#29323b" stop-opacity=".42"/><stop offset="1" stop-color="#394550" stop-opacity="0"/></radialGradient>
+  <clipPath id="body"><path d="M63 206 Q70 176 99 165 L154 147 L248 78 Q265 61 294 60 Q417 50 422 55 Q441 67 465 73 L502 135 Q691 137 704 143 Q716 153 720 167 L725 222 Q724 248 700 249 L689 254 Q676 163 607 162 Q538 167 531 256 H303 Q292 164 225 165 Q158 170 149 251 L87 244 Q54 237 63 206Z"/></clipPath>
+ </defs>
+ <ellipse cx="382" cy="297" rx="345" ry="27" fill="url(#shadow)"/>
+ <g transform="translate(225 239)">
+  <circle r="64" fill="url(#tire)" stroke="#191d23" stroke-width="3"/>
+  <circle r="57" fill="none" stroke="#505761" opacity=".73"/>
+  <circle r="50" fill="#222a32" stroke="#aeb6bf" stroke-width="2"/>
+  <circle r="45" fill="#354049" stroke="#121921" stroke-width="2"/>
+  <path d="M-4 -3 L-7 -46 L3 -47 L5 -5Z" transform="rotate(0)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -46 L3 -47 L5 -5Z" transform="rotate(51.42857142857143)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -46 L3 -47 L5 -5Z" transform="rotate(102.85714285714286)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -46 L3 -47 L5 -5Z" transform="rotate(154.28571428571428)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -46 L3 -47 L5 -5Z" transform="rotate(205.71428571428572)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -46 L3 -47 L5 -5Z" transform="rotate(257.14285714285717)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -46 L3 -47 L5 -5Z" transform="rotate(308.57142857142856)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/>
+  <circle r="10" fill="url(#rim)" stroke="#1d242c" stroke-width="2"/><circle r="3.2" fill="#566370"/>
+ </g><g transform="translate(607 239)">
+  <circle r="64" fill="url(#tire)" stroke="#191d23" stroke-width="3"/>
+  <circle r="57" fill="none" stroke="#505761" opacity=".73"/>
+  <circle r="50" fill="#222a32" stroke="#aeb6bf" stroke-width="2"/>
+  <circle r="45" fill="#354049" stroke="#121921" stroke-width="2"/>
+  <path d="M-4 -3 L-7 -46 L3 -47 L5 -5Z" transform="rotate(0)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -46 L3 -47 L5 -5Z" transform="rotate(51.42857142857143)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -46 L3 -47 L5 -5Z" transform="rotate(102.85714285714286)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -46 L3 -47 L5 -5Z" transform="rotate(154.28571428571428)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -46 L3 -47 L5 -5Z" transform="rotate(205.71428571428572)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -46 L3 -47 L5 -5Z" transform="rotate(257.14285714285717)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -46 L3 -47 L5 -5Z" transform="rotate(308.57142857142856)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/>
+  <circle r="10" fill="url(#rim)" stroke="#1d242c" stroke-width="2"/><circle r="3.2" fill="#566370"/>
+ </g>
+ <path d="M63 206 Q70 176 99 165 L154 147 L248 78 Q265 61 294 60 Q417 50 422 55 Q441 67 465 73 L502 135 Q691 137 704 143 Q716 153 720 167 L725 222 Q724 248 700 249 L689 254 Q676 163 607 162 Q538 167 531 256 H303 Q292 164 225 165 Q158 170 149 251 L87 244 Q54 237 63 206Z" fill="url(#paint)" stroke="#2f353c" stroke-width="2"/>
+ <g clip-path="url(#body)">
+  <path d="M45 174 Q190 132 320 144 Q499 154 710 133 L715 167 Q421 190 45 195Z" fill="#fff" opacity=".17"/>
+  <path d="M57 220 Q358 204 719 192 L719 252 Q587 234 47 246Z" fill="#172433" opacity=".19"/>
+  <path d="M65 240 Q323 255 718 240" stroke="#eaf1f4" stroke-opacity=".52" stroke-width="2.5" fill="none"/>
+  <path d="M87 180 Q287 157 502 149 L710 146" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.3"/>
+  <path d="M83 189 Q181 166 156 156" stroke="#39424b" opacity=".32" stroke-width="1.6" fill="none"/>
+  <path d="M70 222 Q398 216 720 206" stroke="#293743" opacity=".45" stroke-width="2" fill="none"/>
+ </g>
+ <path d="M162 152 L265 79 Q277 67 297 69 L422 65 Q448 79 458 84 L489 135 Q431.2 169 162 152Z" fill="url(#glass)" stroke="#27343e" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M260 91 Q345.2 71 448 90 L467 135 Q443 119 240 137Z" fill="#e5f2f7" opacity=".19"/>
+ <path d="M277 76 L233 157 M359.2 66 L363.2 160 M450 85 L424 157" stroke="#19252c" stroke-width="7" fill="none"/>
+ 
+ <path d="M235 158 Q240 214 247 247 M363.2 160 L355.2 246 M424 157 L578 166" fill="none" stroke="#27343e" opacity=".57" stroke-width="1.6"/>
+ <path d="M318.2 173 h23 M370 171 h20" fill="none" stroke="#f5f7fa" opacity=".60" stroke-width="2.9" stroke-linecap="round"/>
+ <path d="M222 162 q8 -14 24 -11 q10 4 5 10 l-19 4Z" stroke="#243341" stroke-width="1.7" fill="#354450"/>
+ <path d="M230 159 l15 -2" stroke="#f4f8fb" opacity=".57" stroke-width="1.3"/>
+ <path d="M74 192 Q100 183 127 177 l22 1 -13 9 -34 11 -23 1Z" fill="#eaedf1" stroke="#434d57" stroke-width="2"/>
+ <path d="M79 195 L130 185" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+ <path d="M669 144 q24-1 40 10 l5 9 -35-3 -12-7Z" fill="#a72230" stroke="#45272e" stroke-width="1.5"/>
+ <path d="M677 151 l34 9" stroke="#ff8590" stroke-width="2.4" stroke-linecap="round"/>
+ <path d="M67 206 q21 -8 58 -5 l-7 14 -49 5Z" fill="#28313b"/>
+ <path d="M77 209 l37 -3 m-36 8 32 -3" fill="none" stroke="#83929e" opacity=".8" stroke-width="1.3"/>
+ <path d="M151 248 Q157 167 225 166 Q289 164 301 252 M533 252 Q542 165 607 163 Q671 163 686 249" stroke="#303941" stroke-width="4" fill="none"/>
+ </svg>

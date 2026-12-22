@@ -1,0 +1,42 @@
+name: Offline QA
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Run every historical scenario (not just release checks)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run qa:unit
+      - run: npm run qa:web:paths
+      - run: npm run build
+      - run: npm run build:seo
+      - run: npm run qa:web
+      - run: npm run qa:seo
+      - run: npm run qa:schema
+      - run: npm run qa:performance
+      - run: npm run qa:web:routes
+      - name: Offline release scenarios
+        if: ${{ inputs.full != true }}
+        run: npm run qa
+      - name: All QA scenarios
+        if: ${{ inputs.full == true }}
+        run: npm run qa:all

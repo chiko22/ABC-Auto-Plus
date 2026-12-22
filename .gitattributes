@@ -1,0 +1,6 @@
+# Preserve verified release bytes on checkout (especially hashed SVG and text assets).
+* -text
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary

@@ -1,0 +1,86 @@
+.model-credit-hero{min-height:522px;isolation:isolate;overflow:hidden;background:#efefef linear-gradient(90deg,#efefef 20%,#efefef60 68%,#fafafa2b);background-image:linear-gradient(90deg,#efefef 20%,#efefef63 70%,#f2f2f236),var(--model-credit-city);background-position:center,right center;background-size:auto,auto 100%;background-repeat:no-repeat}
+.model-credit-hero-shell{padding:28px 0 22px}
+.model-credit-crumbs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:29px;font-size:14px;color:#505050}
+.model-credit-crumbs a:hover{text-decoration:underline}
+.model-credit-hero-grid{display:grid;grid-template-columns:minmax(0,540fr) minmax(0,860fr);align-items:center;gap:18px}
+.model-credit-hero h1{font-size:clamp(36px,3.2vw,61px);line-height:1.06;margin-bottom:10px}
+.model-credit-hero-grid>div>p{font-size:18px;color:#525252}
+.model-credit-hero-action{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:19px}
+.model-credit-hero-action strong{font-size:clamp(25px,2.5vw,49px);display:block}
+.model-credit-hero-action small{color:#565656}
+.model-credit-hero-action .finance-red{width:auto;min-width:180px}
+.model-credit-hero figure{margin:0;min-width:0}
+.model-credit-hero figure img{display:block;width:min(100%,675px);height:clamp(210px,20vw,374px);object-fit:contain;object-position:center;margin-inline:auto}
+.model-credit-hero figcaption{text-align:center;font-size:13px;color:#505050;margin-top:2px}
+.model-credit-hero ul{padding:0;margin:18px 0 0;list-style:none;display:grid;gap:7px;font-size:15px}
+.model-credit-hero li::before{content:'●';font-size:11px;color:#ca0100;margin-right:9px}
+.model-credit-steps{scroll-margin-top:13px}
+.model-credit-preview{display:grid;align-items:center;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px}
+.model-credit-preview img{width:100%;height:175px;object-fit:contain}
+.model-credit-preview h3{font-size:25px;overflow-wrap:anywhere}
+.model-credit-preview strong{display:block;margin-top:10px;font-size:23px;color:#ab0000}
+.model-credit-preview p,.model-credit-preview small,.model-credit-disclaimer,.model-credit-review small,.model-credit-banks>p{color:#555}
+.model-credit-amounts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.model-credit-amounts button{min-width:54px}
+.model-credit-steps .express-step-3,.model-credit-steps .express-step-4{min-height:235px}
+.model-credit-review{align-items:center}
+.model-credit-checklist{display:grid;grid-template-columns:2fr 1fr;gap:24px;border-top:1px solid #eee;padding:26px 0 48px}
+.model-credit-checklist h3{margin:0 0 10px;font-size:21px}
+.model-credit-checklist ul{margin:0;padding-left:19px}
+.model-credit-checklist li{margin:0 0 7px}
+.model-credit-conditions-art{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:end}
+.model-credit-conditions-art img{width:100%;height:auto;object-fit:contain}
+.model-credit-conditions-art img+img{margin-left:-15%}
+.model-credit-banks{margin-top:69px}
+.model-credit-banks>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:24px 0 11px}
+.model-credit-banks article{min-height:100px;padding:18px 11px;display:grid;place-items:center;text-align:center;background:#f4f4f4;border-radius:8px;font-size:18px;font-weight:700}
+.model-credit-page .match-banner{margin-top:72px}
+.model-credit-alternatives h2{margin-bottom:24px}
+.model-credit-bottom{margin-top:71px}
+.model-credit-bottom h3{margin:23px 0 8px;font-size:22px}
+.model-credit-bottom>div{display:flex;align-items:center;flex-wrap:wrap;gap:15px;margin-top:20px}
+@media(max-width:1100px){
+ .model-credit-hero{min-height:430px}
+ .model-credit-banks>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .model-credit-page .model-credit-alternatives{width:calc(100% - 60px)}
+}
+@media(max-width:660px){
+ .model-credit-page{display:flex;flex-direction:column}
+ .model-credit-hero{order:-3;width:calc(100% - 30px);margin-top:11px;min-height:398px;background-position:center,center 10%;background-size:auto,auto 77%}
+ .model-credit-hero-shell{width:calc(100% - 40px);padding:16px 0}
+ .model-credit-crumbs{display:none}
+ .model-credit-hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+ .model-credit-hero h1{font-size:29px;margin-bottom:5px}
+ .model-credit-hero-grid>div>p{font-size:14px}
+ .model-credit-hero-action{gap:8px;margin-top:10px}
+ .model-credit-hero-action strong{font-size:29px}
+ .model-credit-hero-action .finance-red{width:100%;min-height:45px}
+ .model-credit-hero ul{font-size:13px;gap:4px;margin-top:8px}
+ .model-credit-hero figure img{height:127px}
+ .model-credit-hero figcaption{font-size:11px}
+ .model-credit-steps{order:-2;margin-top:28px}
+ .model-credit-page .express-benefits{order:-1;margin-block:41px 0}
+ .model-credit-preview{grid-template-columns:minmax(0,1fr)}
+ .model-credit-preview img{height:143px}
+ .model-credit-preview div{text-align:center}
+ .model-credit-page .express-step-head{flex-wrap:wrap}
+ .model-credit-amounts{gap:6px}
+ .model-credit-amounts button{min-width:43px}
+ .model-credit-checklist{grid-template-columns:minmax(0,1fr);padding-bottom:32px}
+ .model-credit-conditions-art{padding:0 10px 15px}
+ .model-credit-banks{margin-top:42px}
+ .model-credit-banks>div{gap:9px}
+ .model-credit-banks article{min-height:70px;font-size:15px}
+ .model-credit-page .match-banner{margin-top:39px}
+ .model-credit-page .model-credit-alternatives{width:calc(100% - 30px)}
+ .model-credit-bottom{margin-top:43px}
+}
+@media(min-width:1101px){
+ .model-credit-hero h1{font-size:clamp(35px,2.6vw,50px)}
+}
+@media(max-width:660px){
+ .model-credit-title-suffix{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .model-credit-hero-grid{gap:8px}
+ .model-credit-hero figure img{height:107px}
+ .model-credit-hero ul{gap:4px;font-size:12px}
+}

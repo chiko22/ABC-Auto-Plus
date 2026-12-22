@@ -1,0 +1,66 @@
+.favorites-fig{padding-bottom:65px}
+.favorites-fig .crumbs{margin-bottom:13px}
+.favorites-heading{display:grid;grid-template-columns:max-content minmax(0,1fr) auto;gap:10px 24px;align-items:center;padding-bottom:23px;border-bottom:1px solid #ededed;margin-bottom:70px}
+.favorites-fig .favorites-heading h1{margin:0;padding:0;border:0;line-height:1.14;font-size:clamp(36px,3.62vw,70px)}
+.favorites-tabs{display:flex;align-items:center;gap:12px;min-width:0;overflow-x:auto;scrollbar-width:thin}
+.favorites-tab{display:inline-flex;gap:5px;align-items:center;justify-content:center;flex:none;white-space:nowrap;min-height:35px;padding:0 14px;color:#303030;background:#f2f2f2;border-radius:7px;font-size:14px;font-weight:700}
+.favorites-tab span{color:#a60000}
+.favorites-tab[aria-current=page]{color:#fff;background:#ca0100}
+.favorites-tab[aria-current=page] span{color:inherit}
+.favorites-tab:not([aria-current]):hover{background:#fde8e8;color:#950000}
+.favorites-tab:focus-visible{outline-offset:-3px}
+.favorites-tab[aria-current=page]:focus-visible{outline-color:#fff}
+.favorites-count{font-size:14px;color:#3c3c3c;text-align:right;line-height:1.15;margin:0}
+.favorites-fig section>h2{font-size:36px;line-height:1.15;margin:0 0 17px}
+.favorites-fig .favorites-grid .catalog-fig-card{min-height:400px;padding:24px;grid-template-rows:58px minmax(145px,1fr) auto auto auto}
+.favorites-grid .catalog-card-head h3,.favorites-grid .catalog-card-head p{font-size:clamp(18px,1.24vw,25px)}
+.favorites-fig .favorites-grid .catalog-card-picture{min-height:145px}
+.favorites-grid .catalog-card-caption{font-size:11px}
+.favorites-grid .catalog-card-caption svg{width:16px;height:16px}
+.favorites-grid .catalog-card-actions :is(a,button){min-height:43px}
+.favorites-note{margin:19px 0 0;color:#575757;font-size:13px}
+.favorites-empty{min-height:230px;justify-items:center;text-align:center}
+.favorites-empty h3{margin:0;font-size:24px}
+.favorites-empty .favorites-empty-icon{display:grid;place-items:center;margin:0;border-radius:50%;width:54px;height:54px;background:#fff0f0;color:#a00000}
+@media(min-width:721px) and (max-width:1050px){
+ #root:has(.favorites-fig)>.source-header :is(.source-main,.source-low){height:61px}
+}
+@media(max-width:1100px){
+ .favorites-fig{padding-bottom:38px}
+ .favorites-heading{grid-template-columns:minmax(0,1fr) auto;gap:0;position:relative;border:0;margin-bottom:0;padding-bottom:0}
+ .favorites-heading::after{content:'';display:block;height:1px;background:#eee;position:absolute;top:49px;inset-inline:0}
+ .favorites-fig .favorites-heading h1{font-size:30px;line-height:35px}
+ .favorites-count{grid-column:2;grid-row:1;font-size:12px}
+ .favorites-tabs{grid-column:1/-1;grid-row:2;margin:34px 0 30px}
+ .favorites-fig section>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .favorites-fig .favorites-grid .catalog-fig-card{min-height:350px;padding:19px;grid-template-rows:49px minmax(103px,1fr) auto auto auto}
+ .favorites-fig .favorites-grid .catalog-card-picture{min-height:103px}
+ .favorites-grid .catalog-card-caption li{gap:4px}
+ .favorites-grid .catalog-card-actions :is(a,button){min-height:38px}
+}
+@media(max-width:660px){
+ .favorites-count{max-width:95px}
+ .favorites-tabs{gap:8px;margin-top:34px}
+ .favorites-tab{padding:0 9px;font-size:12px}
+ .favorites-fig .favorites-grid .catalog-fig-card{min-height:347px}
+}
+@media(min-width:1101px){
+ .favorites-fig .crumbs{margin-bottom:23px}
+ .favorites-heading{margin-bottom:87px;column-gap:44px}
+}
+@media(min-width:661px) and (max-width:1100px){
+ .favorites-fig .favorites-grid .catalog-fig-card{padding-block:18px}
+}
+@media(max-width:660px){
+ .favorites-tabs{margin-bottom:25px}
+ .favorites-fig .favorites-grid .catalog-fig-card{padding-block:16px}
+}
+
+/* Keep saved models separate from suggestions, including the empty saved state. */
+.favorites-fig .favorites-group-title{grid-column:1/-1;font-size:22px;line-height:1.2;margin:4px 0 0}
+@media(max-width:1100px){
+ .favorites-fig:has(.favorites-section-heading) .favorites-tabs{margin-bottom:5px}
+ #favorites-section-title.favorites-section-heading{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;font-size:14px;line-height:20px;margin:0 0 5px}
+ .favorites-fig .favorites-group-title{font-size:17px}
+}
+@media(max-width:660px){.favorites-fig:has(.favorites-section-heading) .favorites-tabs{margin-bottom:0}}

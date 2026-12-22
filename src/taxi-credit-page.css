@@ -1,0 +1,133 @@
+.taxi-credit-page{--taxi-yellow:#ffcc00;--taxi-red:#ca0100;padding-bottom:60px}
+.taxi-credit-shell{width:min(calc(100% - 60px),1400px);margin-inline:auto;min-width:0}
+.taxi-credit-wide{width:min(calc(100% - 50px),1870px);margin-inline:auto}
+.taxi-credit-page :is(h1,h2,h3,p){margin:0}
+.taxi-credit-page h2{font-size:clamp(29px,2.65vw,50px);line-height:1.1;letter-spacing:-.02em}
+.taxi-credit-hero{position:relative;min-height:600px;isolation:isolate;overflow:hidden;background:var(--taxi-yellow);border-radius:18px}
+.taxi-credit-hero::before{content:'';position:absolute;inset:0 0 0 31%;z-index:-1;background:var(--taxi-skyline) center / cover no-repeat;mix-blend-mode:multiply;opacity:.34;mask-image:linear-gradient(90deg,transparent,#000 28%)}
+.taxi-credit-hero-inner{position:relative;min-height:inherit;display:grid;align-content:start;padding-block:30px 92px}
+.taxi-credit-hero nav{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:64px}
+.taxi-credit-hero nav a{text-decoration:underline;text-underline-offset:3px}
+.taxi-credit-hero-copy{position:relative;z-index:1;max-width:min(60%,680px)}
+.taxi-credit-hero h1{font-size:clamp(44px,4.04vw,76px);line-height:1.01;font-weight:850;letter-spacing:-.035em}
+.taxi-credit-hero p{font-size:clamp(17px,1.35vw,24px);line-height:1.35;margin:18px 0 21px;max-width:460px}
+.taxi-credit-hero ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;padding:0;margin:0;max-width:535px;font-weight:700}
+.taxi-credit-hero li{display:flex;align-items:center;gap:8px}
+.taxi-credit-hero li::before{content:'✓';display:grid;place-items:center;flex:none;width:35px;height:35px;border-radius:50%;background:#c90000;color:#fff}
+.taxi-credit-hero-car{position:absolute;right:-12%;bottom:10%;width:min(63vw,920px);max-width:75%;object-fit:contain;pointer-events:none}
+.taxi-credit-start{isolation:isolate}
+.taxi-credit-start h2{font-size:clamp(20px,1.52vw,27px)}
+.taxi-credit-page .finance-red{min-height:57px;width:100%;text-align:center;white-space:normal;padding:9px 12px}
+.taxi-credit-page .finance-red:disabled{opacity:.55;cursor:not-allowed}
+.taxi-credit-points{padding:52px 0 62px;text-align:center}
+.taxi-credit-points h2{font-size:clamp(24px,2.2vw,38px)}
+.taxi-credit-points>p{margin:12px auto 37px;max-width:695px;line-height:1.45;color:#505050}
+.taxi-credit-points>div{display:flex;flex-wrap:wrap;justify-content:center;gap:31px 20px}
+.taxi-credit-points article{display:grid;justify-items:center;gap:5px;width:calc((100% - 80px)/5);min-height:133px;align-content:start}
+.taxi-credit-points svg{color:var(--taxi-red);margin:8px 0}
+.taxi-credit-points span{color:#555;font-size:14px}
+.taxi-credit-check-head{display:flex;align-items:center;gap:20px;text-align:center;margin-bottom:36px}
+.taxi-credit-check-head::before,.taxi-credit-check-head::after{content:'';height:25px;flex:1;background:conic-gradient(#201e1c 25%,#ffcc00 0 50%,#201e1c 0 75%,#ffcc00 0) 0 0 / 25px 25px}
+.taxi-credit-filters{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:#f3f3f3;padding:12px 16px;border-radius:9px}
+.taxi-credit-filters>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.taxi-credit-filters :is(button,select){font:inherit;background:white;border:1px solid #ddd;border-radius:6px;padding:7px 12px;min-height:36px;color:#272727}
+.taxi-credit-filters button[aria-pressed=true]{color:white;background:#c90000;border-color:#c90000}
+.taxi-credit-filters>label{display:flex;align-items:center;gap:7px}
+.taxi-credit-page .taxi-credit-match-count{font-size:13px;color:#535353;margin:12px 0 16px}
+.taxi-credit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.taxi-credit-card{background:#f4f4f4;border-radius:17px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.taxi-credit-photo{height:220px;position:relative;background:#f8f8f8;padding:45px 19px 5px}
+.taxi-credit-photo>span{position:absolute;top:16px;left:16px;padding:5px 8px;border-radius:4px;background:white;font-size:12px}
+.taxi-credit-photo button{position:absolute;top:12px;right:14px;border:1px solid #ddd;border-radius:9px;width:42px;height:42px;color:#b00000;background:#fff;font-size:26px;line-height:1}
+.taxi-credit-photo img{width:100%;height:100%;object-fit:contain}
+.taxi-credit-card-copy{padding:22px;display:flex;flex-direction:column;flex:1;min-width:0}
+.taxi-credit-card h3{font-size:23px;line-height:1.15}
+.taxi-credit-card p{font-size:14px;color:#525252;margin-top:5px}
+.taxi-credit-price{margin-top:19px;font-size:18px;font-weight:800;line-height:1.2}
+.taxi-credit-card ul,.taxi-credit-compare ul{margin:18px 0;padding:0 0 0 20px;line-height:1.45}
+.taxi-credit-card li::marker,.taxi-credit-compare li::marker{color:var(--taxi-red)}
+.taxi-credit-actions{margin-top:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.taxi-credit-actions .button{font-size:14px;padding:9px 6px;text-align:center;justify-content:center;min-height:43px}
+.taxi-credit-more{display:none}
+.taxi-credit-compare{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-top:65px;border-radius:16px;background:#242424;color:#fff;padding:35px 40px 30px}
+.taxi-credit-compare h2{font-size:clamp(28px,2.9vw,49px)}
+.taxi-credit-compare img{width:100%;min-height:135px;object-fit:contain;margin:12px 0 -30px}
+.taxi-credit-compare article{border-radius:10px;padding:12px 18px;border:1px solid #ffffff39;align-self:start}
+.taxi-credit-compare h3{color:#ffda54;font-size:22px}
+.taxi-credit-compare ul{margin-bottom:8px}
+.taxi-credit-compare li+li{margin-top:6px}
+.taxi-credit-calculator,.taxi-credit-table,.taxi-credit-links{margin-top:60px;scroll-margin-top:20px}
+.taxi-credit-calculator>h2,.taxi-credit-table>h2{text-align:center;margin-bottom:30px}
+.taxi-credit-calculator :is(form,.taxi-credit-output){width:min(100%,710px);margin:auto}
+.taxi-credit-calculator fieldset{min-width:0;margin:0 0 20px;background:#f4f4f4;border:1px solid #eee;padding:14px 18px 18px;border-radius:10px}
+.taxi-credit-calculator legend{font-weight:800;padding-right:5px}
+.taxi-credit-calculator legend span{display:inline-grid;place-items:center;background:#d00000;color:#fff;border-radius:50%;width:27px;height:27px;margin-right:5px}
+.taxi-credit-calc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.taxi-credit-calculator label{display:grid;gap:6px;font-size:14px;font-weight:700;min-width:0}
+.taxi-credit-calculator :is(select,input:not([type=range])){width:100%;min-width:0;min-height:48px;background:white;border:1px solid #ddd;border-radius:7px;padding:8px;color:#242424;font:inherit;font-weight:400}
+.taxi-credit-calculator :disabled{opacity:.72}
+.taxi-credit-calculator input[type=range]{width:100%;accent-color:var(--taxi-red);margin:3px 0 0}
+.taxi-credit-calculator label:has(output){position:relative}
+.taxi-credit-calculator output{position:absolute;right:0;top:0}
+.taxi-credit-calc-preview{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin-top:13px;padding:8px 10px;border-radius:8px;background:#fff}
+.taxi-credit-calc-preview img{width:100%;aspect-ratio:2.1;object-fit:contain}
+.taxi-credit-calculator small{display:block;color:#555;margin-top:8px;line-height:1.35}
+.taxi-credit-calculator .taxi-credit-output{margin-top:18px;border:1px solid #d9c5c4;background:#fcf6f5;padding:15px;border-radius:8px;scroll-margin-top:20px}
+.taxi-credit-output dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;line-height:1.3}
+.taxi-credit-output dd{font-weight:750;margin:5px 0 0}
+.taxi-credit-table table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed}
+.taxi-credit-table :is(th,td){padding:13px;border-bottom:1px solid #e4e4e4;overflow-wrap:anywhere}
+.taxi-credit-table th[scope=col]{background:#f3f3f3}
+.taxi-credit-links>div{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.taxi-credit-links a{display:grid;place-items:center;text-align:center;background:#f4f4f4;border-radius:8px;padding:13px;min-height:80px;font-weight:700}
+.taxi-credit-links a:hover{color:#b00000;text-decoration:underline}
+@media(max-width:1100px){
+ .taxi-credit-wide{width:calc(100% - 60px)}
+ .taxi-credit-hero .taxi-credit-shell{width:calc(100% - 70px)}
+ .taxi-credit-hero{min-height:400px}
+ .taxi-credit-hero-inner{padding:35px 0 70px}
+ .taxi-credit-hero nav{display:none}
+ .taxi-credit-hero h1{font-size:clamp(33px,5.2vw,52px)}
+ .taxi-credit-hero-copy{max-width:min(75%,530px)}
+ .taxi-credit-hero li{font-size:13px}
+ .taxi-credit-hero li::before{width:22px;height:22px}
+ .taxi-credit-hero-car{right:-5%;bottom:9%;max-width:65%}
+ .taxi-credit-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+ .taxi-credit-compare{padding:23px;gap:12px}
+}
+@media(max-width:660px){
+ .taxi-credit-shell,.taxi-credit-wide{width:calc(100% - 30px)}
+ .taxi-credit-hero{min-height:370px;margin-top:11px}
+ .taxi-credit-hero .taxi-credit-shell{width:calc(100% - 40px)}
+ .taxi-credit-hero::before{inset:8% 0 0;opacity:.25;mask-image:linear-gradient(180deg,transparent,#000 38%,transparent 100%)}
+ .taxi-credit-hero-inner{padding:18px 0 18px}
+ .taxi-credit-hero-copy{max-width:100%;display:flex;flex-direction:column}
+ .taxi-credit-hero h1{font-size:clamp(27px,7.5vw,43px);max-width:17ch}
+ .taxi-credit-hero p{font-size:14px;line-height:1.3;max-width:28ch;margin:9px 0 120px}
+ .taxi-credit-hero ul{gap:7px;max-width:360px}
+ .taxi-credit-hero li{font-size:11px}
+ .taxi-credit-hero li::before{width:18px;height:18px;font-size:11px}
+ .taxi-credit-hero-car{width:min(100%,330px);max-width:none;right:0;bottom:auto;top:132px;max-height:123px}
+ .taxi-credit-points{padding:36px 0 43px}
+ .taxi-credit-points>p{margin-bottom:18px}
+ .taxi-credit-points>div{gap:9px}
+ .taxi-credit-points article{width:calc((100% - 18px)/3);font-size:13px;min-height:96px;text-align:center}
+ .taxi-credit-points span{font-size:11px}
+ .taxi-credit-points svg{width:30px;height:30px;margin:3px 0}
+ .taxi-credit-check-head{gap:7px;margin-bottom:16px}
+ .taxi-credit-check-head::before,.taxi-credit-check-head::after{min-width:15px;height:19px}
+ .taxi-credit-filters{padding:10px}
+ .taxi-credit-grid{grid-template-columns:minmax(0,1fr)}
+ .taxi-credit-grid[data-expanded=false] .taxi-credit-card:nth-child(n+3){display:none}
+ .taxi-credit-more{display:flex;justify-content:center;margin:15px auto 0}
+ .taxi-credit-photo{height:202px}
+ .taxi-credit-compare{grid-template-columns:minmax(0,1fr);margin-top:40px;padding:17px}
+ .taxi-credit-compare img{max-height:148px;margin-bottom:4px}
+ .taxi-credit-calculator,.taxi-credit-table,.taxi-credit-links{margin-top:42px}
+ .taxi-credit-calc-fields{grid-template-columns:minmax(0,1fr)}
+ .taxi-credit-output dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .taxi-credit-table :is(th,td){padding:7px 5px;font-size:12px;line-height:1.35}
+ .taxi-credit-links>div{grid-template-columns:minmax(0,1fr);gap:9px}
+ .taxi-credit-links a{min-height:52px}
+}
+@media(min-width:721px) and (max-width:1050px){#root:has(.taxi-credit-page)>.source-header :is(.source-main,.source-low){height:61px}}

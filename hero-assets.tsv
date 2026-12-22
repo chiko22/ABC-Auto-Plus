@@ -1,0 +1,9 @@
+original Figma extraction path	Figma member	original width	original height	original format	current optimized path	optional mobile path
+public/assets/hero-originals/skyline.jpg	images/a87dd8f3ad506644b109e9981297a5e99c21cae2	1200	674	JPEG	public/assets/hero-originals/skyline.webp	public/assets/hero-originals/skyline-mobile.webp
+public/assets/hero-originals/rio.png	images/87666e71e5b01e92022004a6997be45b2752a057	1020	498	PNG	public/assets/hero-originals/rio.webp	
+public/assets/hero-originals/rav4.png	images/b7a328e0f3fcc4e9491e4148ee4d03deaa69a268	1133	596	PNG	public/assets/hero-originals/rav4.webp	public/assets/hero-originals/rav4-mobile.webp
+public/assets/hero-originals/rapid-side.png	images/904d48ac70e03943e81c9aa843837cb3f8e5e205	720	405	PNG	public/assets/hero-originals/rapid-side.webp	
+public/assets/hero-originals/rapid-front.png	images/cf1e4cfb16ab6e7adc9450f38fc47549cd292b9c	1163	653	PNG	public/assets/hero-originals/rapid-front.webp	public/assets/hero-originals/rapid-front-mobile.webp
+public/assets/hero-originals/camry.png	images/6b889b0ef9d8b80e4942941721398472d82bd7c8	953	421	PNG	public/assets/hero-originals/camry.webp	public/assets/hero-originals/camry-mobile.webp
+public/assets/hero-originals/karoq.png	images/4e01ffb9867677e642a3505dcb6171a8775026c6	906	454	PNG	public/assets/hero-originals/karoq.webp	public/assets/hero-originals/karoq-mobile.webp
+public/assets/hero-originals/mazda3.png	images/72f6bf4e161afd7dd9647ac12ad17ecc41724d72	674	347	PNG	public/assets/hero-originals/mazda3.webp	public/assets/hero-originals/mazda3-mobile.webp

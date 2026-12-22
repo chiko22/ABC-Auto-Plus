@@ -1,0 +1,88 @@
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
+const {pathToFileURL}=require('node:url'),{resolve}=require('node:path')
+const assert=require('node:assert/strict')
+const url=pathToFileURL(resolve(process.env.QA_DIST||'dist','index.html')).href
+const baseline=process.argv.includes('--baseline')
+const scenarios=baseline?[[390,844]]:[[320,640],[360,740],[390,844],[430,932],[844,390]]
+;(async()=>{
+ const browser=await chromium.launch(process.env.CHROMIUM_BIN?{executablePath:process.env.CHROMIUM_BIN,args:['--no-sandbox']}:{})
+ try{
+ for(const [width,height] of scenarios){
+  const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true,deviceScaleFactor:2,offline:true})
+  const errors=[]
+  page.setDefaultTimeout(Math.max(6500, Number(process.env.QA_TIMEOUT_MS)||30000))
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('requestfailed',r=>errors.push(r.url()))
+  page.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())})
+  const heading=name=>page.getByRole('heading',{level:1,name,exact:true})
+  const shortcut=page.locator('.mobile-compare-shortcut')
+  const card=name=>page.locator('.car-card').filter({has:page.getByRole('heading',{name,exact:true})})
+  const choose=(loc,car)=>loc.getByRole('button',{name:'Сравнить: '+car,exact:true})
+  const detail=(loc,car)=>loc.getByRole('link',{name:'Подробнее: '+car,exact:true})
+  const camry='Toyota Camry', rav4='Toyota RAV4'
+  await page.goto(url)
+  await page.getByRole('navigation',{name:'Марки автомобилей'}).getByRole('link',{name:'Toyota',exact:true}).tap()
+  await heading('Автомобили Toyota').waitFor()
+  assert.equal(await page.locator('.car-card').count(),2)
+  await detail(card(camry),camry).tap()
+  await heading(camry).waitFor()
+  const photos=page.getByRole('group',{name:'Фото автомобиля'})
+  await photos.getByRole('button').nth(1).tap()
+  assert.equal(await photos.getByRole('button').nth(1).getAttribute('aria-pressed'),'true')
+  await choose(page.locator('.detail-copy'),camry).tap()
+  assert(!(await shortcut.isVisible()))
+  await page.getByRole('navigation',{name:'Навигационная цепочка'}).locator('[data-model-brand]').tap()
+  await heading('Автомобили Toyota').waitFor()
+  assert.equal(await page.getByLabel('Марка',{exact:true}).inputValue(),'Toyota')
+  await choose(card(rav4),rav4).tap()
+  const header=page.getByRole('button',{name:'Сравнение: 2',exact:true})
+  await header.waitFor()
+  await page.evaluate(()=>window.scrollTo({top:document.querySelector('.car-grid').getBoundingClientRect().top+scrollY,behavior:'instant'}))
+  assert(await header.evaluate(el=>el.getBoundingClientRect().bottom<0))
+  if(baseline){
+   assert(!(await shortcut.isVisible()))
+   await header.tap()
+  }else{
+   await shortcut.waitFor()
+   assert.equal(await shortcut.innerText(),'Сравнить 2 авто')
+   const box=await shortcut.boundingBox()
+   assert(box&&box.height>=44&&box.y+box.height<=height&&box.x>=4&&box.x+box.width<=width-4,JSON.stringify(box))
+   await shortcut.tap()
+  }
+  const dialog=page.getByRole('dialog',{name:'Сравнение автомобилей'})
+  await dialog.waitFor()
+  await dialog.getByRole('checkbox',{name:'Только различия'}).tap()
+  const cols=await dialog.getByRole('columnheader').allTextContents()
+  assert.deepEqual(cols,['Параметр',camry,rav4])
+  await dialog.getByRole('rowheader',{name:'Цена'}).waitFor()
+  assert.equal(await dialog.getByRole('rowheader',{name:'Коробка передач'}).count(),0)
+  await dialog.getByRole('button',{name:'Закрыть окно'}).tap()
+  await dialog.waitFor({state:'hidden'})
+  assert(await (baseline?header:shortcut).evaluate(el=>el===document.activeElement))
+  assert.equal(await page.getByLabel('Марка',{exact:true}).inputValue(),'Toyota')
+  if(!baseline){
+   await shortcut.tap()
+   await dialog.getByRole('searchbox',{name:'Изменить список'}).fill('RAV4')
+   await dialog.getByRole('checkbox',{name:rav4,exact:true}).tap()
+   await dialog.getByRole('button',{name:'Закрыть окно'}).tap()
+   await dialog.waitFor({state:'hidden'})
+   assert(!(await shortcut.isVisible()))
+   assert(await page.getByRole('button',{name:'Сравнение: 1',exact:true}).evaluate(el=>el===document.activeElement))
+  }
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
+  assert.deepEqual(errors,[])
+  console.log(`PASS: touch ${width}×${height}, home → filter → model + photo → compare → matching catalogue${baseline?', header-only compare confirmed':', quick compare and focus restoration'}.`)
+  await page.close()
+ }
+ if(!baseline){
+  const page=await browser.newPage({viewport:{width:1440,height:860},offline:true})
+  await page.goto(url+'#/catalog')
+  await page.getByRole('button',{name:'Сравнить: Toyota Camry',exact:true}).click()
+  await page.getByRole('button',{name:'Сравнить: Toyota RAV4',exact:true}).click()
+  assert(!(await page.locator('.mobile-compare-shortcut').isVisible()))
+  await page.getByRole('button',{name:'Сравнение: 2',exact:true}).click()
+  await page.getByRole('dialog',{name:'Сравнение автомобилей'}).waitFor()
+  console.log('PASS: desktop header comparison unchanged.')
+ }
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

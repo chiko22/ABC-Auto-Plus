@@ -1,0 +1,23 @@
+// Eager entry points for the portable file:// build.
+export {ModelPage} from './model-page'
+export {TrimPage} from './trim-page'
+export {InsurancePage} from './insurance-page'
+export {ExpressCredit} from './express-credit'
+export {CollectionsPage} from './collections-page'
+export {CollectionDetailPage} from './collection-detail-page'
+export {EditorialBlog,EditorialArticle} from './editorial-pages'
+export {ModelCreditPage} from './model-credit-page'
+export {NotFoundPage} from './not-found-page'
+export {NewSelectionPage} from './new-selection-page'
+export {ContactsPage} from './contacts-page'
+export {CustomerReviewsPage} from './customer-reviews-page'
+export {TechcenterPage} from './techcenter-page'
+export {AboutPage} from './about-page'
+export {CreditPage} from './credit-page'
+export {UsedCatalogPage} from './used-catalog-page'
+export {UsedDetailPage} from './used-detail-page'
+export {ComparePage} from './compare-page'
+export {TaxiDetailPage} from './taxi-detail-page'
+export {TaxiCreditPage} from './taxi-credit-page'
+
+export const prepareInitialPage=(_kind:string)=>Promise.resolve()

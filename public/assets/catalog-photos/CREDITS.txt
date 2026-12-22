@@ -1,0 +1,234 @@
+ABC Auto+ · фотокаталог учебной автовитрины
+Снимки иллюстрируют модели, а не конкретные машины в наличии.
+Локальные фотографии под лицензиями первоисточника. Изменения: ориентация по EXIF, пропорциональное уменьшение, экспорт в WebP; если добавлено кадрирование, оно отмечено отдельно.
+Фотографии из ранее подготовленной галереи шести моделей: assets/garage-photos/CREDITS.txt.
+
+brilliance-v5.webp · Brilliance V5 facelift 001.jpg
+Jengtingchen · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Brilliance_V5_facelift_001.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+Уменьшено и переведено в WebP.
+Brilliance V5 после рестайлинга.
+
+citroen-c4.webp · Citroen C4 Sedan (Russia).jpg
+Milhouse35 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Citroen_C4_Sedan_(Russia).jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+Уменьшено и переведено в WebP.
+Citroën C4 Sedan, российская версия после рестайлинга.
+
+ford-focus.webp · 2017 Ford Focus ST-Line Automatic Estate 1.5 Front.jpg
+Vauxford · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:2017_Ford_Focus_ST-Line_Automatic_Estate_1.5_Front.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+Уменьшено и переведено в WebP.
+Ford Focus III универсал, британская версия ST-Line.
+
+haima-7.webp · Haima 7 001.jpg
+Jengtingchen · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Haima_7_001.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+Уменьшено и переведено в WebP.
+Haima 7.
+
+lifan-x60.webp · Lifan X60 01.jpg
+Jengtingchen · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Lifan_X60_01.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+Уменьшено и переведено в WebP.
+Lifan X60.
+
+peugeot-408.webp · 2018 Peugeot 408 1.6 Feline.jpg
+Maxi-Napo-99 · CC BY 4.0
+https://commons.wikimedia.org/wiki/File:2018_Peugeot_408_1.6_Feline.jpg
+https://creativecommons.org/licenses/by/4.0/
+Уменьшено и переведено в WebP.
+Peugeot 408 первого поколения, седан после рестайлинга для рынка Аргентины.
+
+uaz-patriot.webp · 2021 UAZ Patriot white front.jpg
+Throwawayacc222 · CC0 1.0
+https://commons.wikimedia.org/wiki/File:2021_UAZ_Patriot_white_front.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+Уменьшено и переведено в WebP.
+UAZ Patriot 2021 года.
+
+hyundai-solaris.webp · 2021 Hyundai Solaris white front.jpg
+gleb · CC BY 4.0
+https://commons.wikimedia.org/wiki/File:2021_Hyundai_Solaris_white_front.jpg
+https://creativecommons.org/licenses/by/4.0/
+Уменьшено и переведено в WebP.
+Hyundai Solaris 2021 года.
+
+changan-cs35-plus.webp · Changan CS35 Plus facelift 001.jpg
+JustAnotherCarDesigner · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Changan_CS35_Plus_facelift_001.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+Уменьшено и переведено в WebP.
+Changan CS35 Plus после рестайлинга.
+
+datsun-mi-do.webp · 2017 Datsun mi-Do silver front.jpg
+Throwawayacc222 · CC0 1.0
+https://commons.wikimedia.org/wiki/File:2017_Datsun_mi-Do_silver_front.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+Уменьшено и переведено в WebP.
+Хэтчбек Datsun mi-DO 2017 года.
+
+foton-tunland.webp · 2018 Beiqi-Foton Tunland (拓陆者) E5 (2), front 8.7.18.jpg
+Kevauto · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:2018_Beiqi-Foton_Tunland_(%E6%8B%93%E9%99%86%E8%80%85)_E5_(2),_front_8.7.18.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+Уменьшено и переведено в WebP.
+Пикап Foton Tunland E5, Китай.
+
+haval-jolion.webp · Haval Jolion 1.5T Active 2022.jpg
+RL GNZLZ · CC BY-SA 2.0
+https://commons.wikimedia.org/wiki/File:Haval_Jolion_1.5T_Active_2022.jpg
+https://creativecommons.org/licenses/by-sa/2.0/
+Уменьшено и переведено в WebP.
+Haval Jolion 1.5T Active, 2022 год.
+
+ravon-nexia-r3.webp · 2017 Ravon Nexia R3 white front.jpg
+Throwawayacc222 · CC0 1.0
+https://commons.wikimedia.org/wiki/File:2017_Ravon_Nexia_R3_white_front.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+Уменьшено и переведено в WebP.
+Ravon Nexia R3 2017 года, вид спереди.
+
+zotye-t600.webp · 2014 Zotye T600 (front).jpg
+User3204 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:2014_Zotye_T600_(front).jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+Уменьшено и переведено в WebP.
+Zotye T600 первого поколения.
+
+chery-tiggo-4-pro.webp · Chery Tiggo 4 Pro 1.5T Elite (2022) (52722359155).jpg
+Charles · CC BY 2.0
+https://commons.wikimedia.org/wiki/File:Chery_Tiggo_4_Pro_1.5T_Elite_(2022)_(52722359155).jpg
+https://creativecommons.org/licenses/by/2.0/
+Кадрировано, уменьшено и переведено в WebP.
+Chery Tiggo 4 Pro 1.5T Elite, 2022 год.
+
+dongfeng-ax7.webp · 2019 DongFeng AX7 black rear.jpg
+gleb · CC BY 4.0
+https://commons.wikimedia.org/wiki/File:2019_DongFeng_AX7_black_rear.jpg
+https://creativecommons.org/licenses/by/4.0/
+Уменьшено и переведено в WebP.
+Dongfeng AX7 2019 года, вид сзади.
+
+gac-gs8.webp · GAC GS8 2.0T GS 2023 (53117016339).jpg
+RL GNZLZ · CC BY-SA 2.0
+https://commons.wikimedia.org/wiki/File:GAC_GS8_2.0T_GS_2023_(53117016339).jpg
+https://creativecommons.org/licenses/by-sa/2.0/
+Уменьшено и переведено в WebP.
+GAC GS8 второго поколения, 2.0T GS 2023 года.
+
+honda-cr-v.webp · 2020 Honda CR-V EX-L AWD (facelift), front 3.2.20.jpg
+Kevauto · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:2020_Honda_CR-V_EX-L_AWD_(facelift),_front_3.2.20.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+Уменьшено и переведено в WebP.
+Honda CR-V пятого поколения после рестайлинга, EX-L AWD для США.
+
+mitsubishi-outlander.webp · 2020 Mitsubishi Outlander ES AWD front 01.jpg
+LuvsMG481 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:2020_Mitsubishi_Outlander_ES_AWD_front_01.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+Уменьшено и переведено в WebP.
+Mitsubishi Outlander третьего поколения после рестайлинга, ES AWD для Австралии.
+
+renault-duster.webp · Renault Duster 2020 (Russia).jpg
+Milhouse35 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Renault_Duster_2020_(Russia).jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+Уменьшено и переведено в WebP.
+Renault Duster II, российская версия.
+
+volkswagen-polo.webp · Moscow, VW Polo sedan bright-blue, Sept 2025 01.jpg
+Retired electrician · CC0 1.0
+https://commons.wikimedia.org/wiki/File:Moscow,_VW_Polo_sedan_bright-blue,_Sept_2025_01.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+Уменьшено и переведено в WebP.
+Российский Volkswagen Polo, лифтбек поколения с 2020 года.
+
+cheryexeed-txl.webp · Exeed TXL 001.jpg
+Jengtingchen · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Exeed_TXL_001.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+Уменьшено и переведено в WebP.
+Chery Exeed TXL ранней серии, китайская версия.
+
+dw-hower-h3.webp · ИИ-визуализация, не фотография
+https://car-smart.ru/collection/dw-hower-h3
+Серебристый DW Hower H3: визуализация по референсу модели.
+Уменьшено и переведено в WebP.
+
+geely-coolray.webp · Geely Coolray 1.5T GL 2023.jpg
+RL GNZLZ · CC BY-SA 2.0
+https://commons.wikimedia.org/wiki/File:Geely_Coolray_1.5T_GL_2023.jpg
+https://creativecommons.org/licenses/by-sa/2.0/
+Уменьшено и переведено в WebP.
+Geely Coolray 1.5T GL, 2023 год.
+
+jac-s3.webp · JAC S3 1.6 2018 (40868443421).jpg
+RL GNZLZ · CC BY-SA 2.0
+https://commons.wikimedia.org/wiki/File:JAC_S3_1.6_2018_(40868443421).jpg
+https://creativecommons.org/licenses/by-sa/2.0/
+Уменьшено и переведено в WebP.
+JAC S3 1.6, 2018 год, чилийская версия.
+
+nissan-qashqai.webp · Moscow, Nissan Qashqai (J11) bright-blue, Sept 2025 01.jpg
+Retired electrician · CC0 1.0
+https://commons.wikimedia.org/wiki/File:Moscow,_Nissan_Qashqai_(J11)_bright-blue,_Sept_2025_01.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+Уменьшено и переведено в WebP.
+Nissan Qashqai J11, российская версия.
+
+ssangyong-actyon.webp · Moscow, Ssangyong New Actyon, Sept 2025 01.jpg
+Retired electrician · CC0 1.0
+https://commons.wikimedia.org/wiki/File:Moscow,_Ssangyong_New_Actyon,_Sept_2025_01.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+Уменьшено и переведено в WebP.
+SsangYong New Actyon, российская версия.
+
+chevrolet-cobalt.webp · Chevrolet Cobalt, Toshkent.jpg
+Raf24~commonswiki · CC BY 4.0
+https://commons.wikimedia.org/wiki/File:Chevrolet_Cobalt,_Toshkent.jpg
+https://creativecommons.org/licenses/by/4.0/
+Уменьшено и переведено в WebP.
+Chevrolet Cobalt, седан для Узбекистана.
+
+faw-besturn-x80.webp · Besturn X80 facelift 001.jpg
+Jengtingchen · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Besturn_X80_facelift_001.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+Уменьшено и переведено в WebP.
+FAW Besturn X80 после рестайлинга.
+
+great-wall-hover-h5.webp · Great Wall Great Wall H5 in Russia.jpg
+Spacekid · CC0 1.0
+https://commons.wikimedia.org/wiki/File:Great_Wall_Great_Wall_H5_in_Russia.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+Уменьшено и переведено в WebP.
+Great Wall Hover H5 в России, фото 2014 года.
+
+lada-vesta-sw.webp · 2024 Lada Vesta SW Comfort white front.jpg
+trolleyfan · CC BY 4.0
+https://commons.wikimedia.org/wiki/File:2024_Lada_Vesta_SW_Comfort_white_front.jpg
+https://creativecommons.org/licenses/by/4.0/
+Уменьшено и переведено в WebP.
+Lada Vesta SW NG 2024 года, не SW Cross.
+
+opel-zafira.webp · Opel Zafira C 2016 facelift at Schaffen Diest (2017).jpg
+Charles01 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Opel_Zafira_C_2016_facelift_at_Schaffen_Diest_(2017).jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+Уменьшено и переведено в WebP.
+Opel Zafira C после рестайлинга 2016 года.
+
+suzuki-swift.webp · 2020 Suzuki Swift Facelift IMG 1884.jpg
+Alexander Migl · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:2020_Suzuki_Swift_Facelift_IMG_1884.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+Уменьшено и переведено в WebP.
+Suzuki Swift 2020 года после рестайлинга, гибрид.
+

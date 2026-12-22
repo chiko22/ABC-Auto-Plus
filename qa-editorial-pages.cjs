@@ -1,0 +1,80 @@
+const assert=require('node:assert/strict')
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
+const path=require('node:path')
+const url=require('node:url').pathToFileURL(path.resolve(process.env.QA_DIST||'dist','index.html')).href
+;(async()=>{
+ const b=await chromium.launch(process.env.CHROMIUM_BIN?{executablePath:process.env.CHROMIUM_BIN,args:['--no-sandbox','--disable-dev-shm-usage']}:{})
+ try{
+  const p=await b.newPage({viewport:{width:1920,height:1000},offline:true,reducedMotion:'reduce',hasTouch:true})
+  p.setDefaultTimeout(12000)
+  const errors=[]
+  p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())})
+  p.on('requestfailed',r=>{if(r.failure()?.errorText!=='net::ERR_ABORTED')errors.push(r.url())})
+  await p.goto(url+'#/')
+  await p.locator('#journal').getByRole('link',{name:'Все статьи',exact:true}).click()
+  await p.waitForURL(/#\/blog$/)
+  const blog=p.locator('.abc-editorial-blog'),page=p.locator('.abc-editorial-article')
+   await blog.getByRole('heading',{name:'Блог',level:1,exact:true}).waitFor()
+   await p.waitForFunction(()=>document.querySelectorAll('.abc-editorial-blog article').length===12)
+  const images=async a=>assert(await a.locator('img').evaluateAll(async arr=>(await Promise.all(arr.map(async i=>{i.loading='eager'; await i.decode();return i.naturalWidth>0&&i.src.startsWith('file:')}))).every(Boolean)))
+  for(const w of [1920,1440,1280,1024,821,820,768,661,660,390,320,2560]){
+   await p.setViewportSize({width:w,height:950})
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),w)
+   assert.equal(await blog.locator('article').count(),12)
+   const first=await blog.locator('.editorial-tile-picture').first().boundingBox()
+   if(w===1920)assert.deepEqual([first.x,Math.round(first.y),first.width,first.height],[260,423,685,422])
+   if(w===320)assert.deepEqual([first.x,first.y,first.width,first.height],[15,171,290,185])
+   if([320,768,1920].includes(w)){
+    await images(blog)
+    if(process.env.BLOG_SCREENS)await p.screenshot({path:path.resolve(process.env.BLOG_SCREENS,'blog-'+w+'.png'),fullPage:true})
+   }
+   console.log('Блог '+w+'px')
+  }
+  await blog.getByRole('button',{name:'Показать ещё',exact:true}).click()
+  await p.waitForURL(/#\/blog\?count=14$/);await p.waitForFunction(n=>document.querySelectorAll('.abc-editorial-blog article').length===n,14);assert.equal(await blog.locator('article').count(),14)
+  await blog.getByRole('button',{name:'Показать все',exact:true}).click()
+  await p.waitForURL(/#\/blog\?count=16$/);await p.waitForFunction(n=>document.querySelectorAll('.abc-editorial-blog article').length===n,16);assert.equal(await blog.locator('article').count(),16)
+  const all=await blog.locator('h2 a').evaluateAll(a=>a.map(x=>({href:x.getAttribute('href'),title:x.textContent})))
+  assert.equal(new Set(all.map(x=>x.title)).size,16)
+  await blog.locator('h2 a').first().click()
+  await p.waitForURL(/#\/article\/karoq\?from=16/)
+  await page.getByRole('heading',{name:/Škoda Karoq Scout/,level:1}).waitFor()
+  for(const w of [1920,1440,1280,1024,821,820,768,661,660,390,320,2560]){
+   await p.setViewportSize({width:w,height:950})
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),w)
+   const cover=await page.locator('figure').first().boundingBox()
+   if(w===1920)assert.deepEqual([cover.x,cover.width,Math.round(cover.height)],[498,924,570])
+   if(w===768)assert.deepEqual([cover.x,cover.width,cover.height],[30,708,452])
+   if(w===320)assert.deepEqual([cover.x,cover.width,cover.height],[15,290,185])
+   if([320,768,1920].includes(w)){
+    await images(page)
+    if(process.env.BLOG_SCREENS)await p.screenshot({path:path.resolve(process.env.BLOG_SCREENS,'article-'+w+'.png'),fullPage:true})
+   }
+   console.log('Статья '+w+'px')
+  }
+  const discussion=page.locator('.editorial-discussion')
+  await discussion.getByRole('button',{name:/Полезно/}).click()
+  const comment=discussion.getByRole('textbox',{name:'Ваш комментарий',exact:true})
+  await comment.fill('Проверю, как складывается второй ряд.')
+  await discussion.getByRole('button',{name:'Добавить',exact:true}).click()
+  assert.equal(await discussion.locator('.editorial-comment-list li').count(),1)
+  await p.reload()
+  assert.equal(await discussion.getByRole('button',{name:/Полезно/}).getAttribute('aria-pressed'),'true')
+  assert.match(await discussion.locator('.editorial-comment-list').innerText(),/складывается второй ряд/)
+  await page.getByRole('link',{name:'К статьям',exact:true}).click()
+  await p.waitForURL(/#\/blog\?count=16$/);await p.waitForFunction(n=>document.querySelectorAll('.abc-editorial-blog article').length===n,16);assert.equal(await blog.locator('article').count(),16)
+  for(const {href,title} of all){
+   await p.goto(url+href)
+   await page.getByRole('heading',{name:title,exact:true,level:1}).waitFor()
+   assert.equal(await page.locator('figure').count(),2)
+   if(!href.startsWith('#/article/karoq?'))assert.equal(await page.locator('.editorial-comment-list li').count(),0)
+  }
+  await p.goto(url+all[0].href)
+  await page.getByRole('button',{name:'Удалить комментарий',exact:true}).click()
+  await p.reload();await page.getByText('Пока нет комментариев.',{exact:true}).waitFor()
+  await page.getByRole('link',{name:'Открыть контакты',exact:true}).click()
+  await p.waitForURL(/#\/contacts$/)
+  assert.deepEqual(errors,[])
+  console.log('PASS editorial: 16 articles, 12 widths for both layouts, all routes, stored local discussion and return')
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

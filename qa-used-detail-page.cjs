@@ -1,0 +1,77 @@
+const assert=require('node:assert/strict')
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
+const {pathToFileURL}=require('node:url')
+const {resolve}=require('node:path')
+const fs=require('node:fs')
+const url=pathToFileURL(resolve(process.env.QA_DIST||'dist','index.html')).href
+;(async()=>{
+ const b=await chromium.launch(process.env.CHROMIUM_BIN?{executablePath:process.env.CHROMIUM_BIN,args:['--no-sandbox','--disable-dev-shm-usage']}:{})
+ try{
+ const p=await b.newPage({viewport:{width:1920,height:1000},offline:true,reducedMotion:'reduce',hasTouch:true})
+ p.setDefaultTimeout(40000)
+ const problems=[]
+ p.on('pageerror',e=>problems.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url()))problems.push(r.url())})
+ p.on('requestfailed',r=>{if(r.failure()?.errorText!=='net::ERR_ABORTED')problems.push(r.failure()?.errorText+' '+r.url())})
+ const detail=p.locator('.used-detail'), gallery=detail.locator('.used-detail-gallery'), photo=gallery.locator('.detail-art img')
+ const heading=name=>p.getByRole('heading',{name,level:1,exact:true})
+ const query='?brand=Toyota&year=2022&model=toyota-camry'
+ await p.goto(url+'#/used'+query)
+ await p.getByRole('link',{name:'Подробнее: Toyota Camry',exact:true}).click()
+ await heading('Toyota Camry 2022').waitFor()
+ assert.match(new URL(p.url()).hash,/^#\/used\/toyota-camry\?/);assert.match(await detail.innerText(),/пробег, состояние и наличие конкретной машины не подтверждены/)
+ assert.doesNotMatch(await detail.innerText(),/смотрит .+ человек|850 000|Рассрочка 0%|12 000 ₽\/мес\./)
+ const crumb=detail.getByRole('navigation',{name:'Навигационная цепочка'})
+ for(const w of [320,390,600,660,721,768,1024,1280,1440,1920]){
+  await p.setViewportSize({width:w,height:975})
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),w)
+  assert.equal(await photo.evaluate(async im=>{await im.decode();return getComputedStyle(im).objectFit}),'contain')
+  const g=await gallery.boundingBox(),h=await detail.locator('h1').boundingBox()
+  if(w===1920){assert(Math.abs(g.width-804)<3);assert(h.x>g.x+g.width)}
+  if(w===768||w===320){assert(h.y<g.y);assert.equal(Math.round(g.width),w===768?708:290)}
+  console.log(w+' px passed')
+  if(process.env.USED_DETAIL_SCREENS&&[320,768,1920].includes(w)){
+   fs.mkdirSync(process.env.USED_DETAIL_SCREENS,{recursive:true})
+   await p.screenshot({path:resolve(process.env.USED_DETAIL_SCREENS,'used-detail-'+w+'.png'),timeout:35000})
+  }
+ }
+ const base=await photo.getAttribute('src')
+ await gallery.getByRole('button',{name:'Следующее фото'}).click()
+ assert.notEqual(await photo.getAttribute('src'),base)
+ await gallery.getByRole('button',{name:'Предыдущее фото'}).click();assert.equal(await photo.getAttribute('src'),base)
+ const down=detail.getByRole('slider',{name:'Первоначальный взнос',exact:true})
+ await down.fill('40')
+ assert.match(await detail.locator('.used-detail-sum strong').innerText(),/1\D553\D400/)
+ await detail.getByRole('button',{name:'Показать ещё характеристики'}).click()
+ assert.match(await detail.locator('#used-detail-spec-list').innerText(),/Пробег конкретной машины/)
+ await detail.getByRole('button',{name:'Посмотреть предложение',exact:true}).click()
+ const offer=p.getByRole('dialog',{name:'Получить предложение'})
+ await offer.waitFor();assert.match(await offer.innerText(),/Toyota Camry/)
+ await p.keyboard.press('Escape');await offer.waitFor({state:'hidden'})
+ await detail.getByRole('button',{name:'Сохранить в избранное',exact:true}).click()
+ await crumb.getByRole('link',{name:'Авто с пробегом',exact:true}).click()
+ await heading('Авто с пробегом').waitFor()
+ assert.equal(new URL(p.url()).hash,'#/used'+query)
+ await p.getByRole('link',{name:'Избранное с пробегом · 1',exact:true}).click()
+ await p.locator('.favorites-fig .favorite-used-card').getByRole('link',{name:'Подробнее: Toyota Camry',exact:true}).click()
+ await heading('Toyota Camry 2022').waitFor()
+ await crumb.getByRole('link',{name:'Избранное с пробегом',exact:true}).click()
+ await p.locator('.favorites-fig .favorite-used-card').waitFor()
+ assert.equal(new URL(p.url()).hash,'#/favorites?tab=used')
+ await p.evaluate(()=>location.hash='#/used')
+ await p.locator('#used-catalog-results').waitFor()
+ const more=p.locator('.used-catalog .catalog-more')
+ while(await more.isVisible())await more.click()
+ const links=await p.locator('#used-catalog-results h3 a').evaluateAll(a=>a.map(x=>[x.innerText,x.hash]))
+ assert.equal(links.length,39)
+ await p.setViewportSize({width:320,height:900})
+ for(const [name,hash] of links){
+  await p.evaluate(h=>location.hash=h,hash)
+  await heading(name).waitFor()
+  const med=await photo.evaluate(async im=>{await im.decode();return [im.alt,im.naturalWidth,im.src]})
+  assert(med[0].includes(name.replace(/ \d{4}$/,'')));assert(med[1]>0&&med[2].startsWith('file:'))
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),320)
+ }
+ assert.deepEqual(problems,[])
+ console.log('PASS: 39 used-detail routes, media, ten widths, quote and calculation, two preserved return paths.')
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

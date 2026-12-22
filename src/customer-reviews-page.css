@@ -1,0 +1,51 @@
+.customer-reviews-page{padding:33px 0 85px;color:#242424}
+.customer-reviews-shell{width:min(calc(100% - 60px),1400px);margin-inline:auto;min-width:0}
+.customer-reviews-page :is(h1,h2,p){margin:0}
+.customer-reviews-page nav{display:flex;align-items:center;gap:8px;color:#555;font-size:13px;margin-bottom:20px}
+.customer-reviews-page nav a:hover{text-decoration:underline}
+.customer-reviews-page h1{font-size:clamp(42px,3.7vw,70px);line-height:1.13;padding-bottom:25px;border-bottom:1px solid #e8e8e8}
+.customer-reviews-page .customer-reviews-note{color:#565656;font-size:14px;line-height:1.4;margin:15px 0 23px}
+.customer-reviews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:30px}
+.customer-reviews-grid:has(.customer-review-card details[open]){align-items:stretch;grid-auto-rows:1fr}
+.customer-reviews-grid[data-expanded=false] .customer-review-card:nth-child(n+7){display:none}
+.customer-review-card{min-width:0;border-radius:14px;overflow:hidden;background:#f4f4f4}
+.customer-review-poster{position:relative;display:grid;place-items:center;aspect-ratio:446/291;background:#252525;color:white}
+.customer-review-poster img{width:min(39%,165px);height:auto;opacity:.95}
+.customer-review-poster span{position:absolute;bottom:13px;left:14px;color:#242424;background:#fff;border-radius:5px;padding:5px 9px;font-weight:750;font-size:12px}
+.customer-review-copy{padding:24px 30px;min-height:294px;display:flex;flex-direction:column}
+.customer-review-copy h2{font-size:clamp(21px,1.45vw,26px);line-height:1.19;overflow-wrap:anywhere}
+.customer-review-copy p{margin-top:15px;font-size:16px;line-height:1.47;color:#454545}
+.customer-review-copy details{margin-top:auto;padding-top:17px}
+.customer-review-copy details[open]{margin-top:10px}
+.customer-review-copy summary{display:inline-flex;align-items:center;gap:5px;list-style:none;background:#fff;border:1px solid #d5d5d5;border-radius:6px;min-height:38px;padding:5px 12px;cursor:pointer;font-weight:700;font-size:14px;color:#202020}
+.customer-review-copy summary::-webkit-details-marker{display:none}
+.customer-review-copy summary:hover{color:#a80000;border-color:#a80000}
+.customer-review-copy summary::after{content:'+';color:#9d0000;font-size:17px;line-height:1}
+.customer-review-copy details[open]>summary::after{content:'−'}
+.customer-review-less,.customer-review-copy details[open] .customer-review-more{display:none}
+.customer-review-copy details[open] .customer-review-less{display:inline}
+.customer-review-expanded{min-height:200px}
+.customer-review-expanded p:first-child{margin-top:17px}
+.customer-reviews-more{min-width:min(270px,100%);min-height:60px;display:block;margin:30px auto 0}
+@media(min-width:721px) and (max-width:1050px){#root:has(.customer-reviews-page)>.source-header :is(.source-main,.source-low){height:61px}}
+@media(max-width:1100px){
+ .customer-reviews-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+ .customer-review-copy{padding:18px;min-height:232px}
+ .customer-review-expanded{min-height:150px}
+}
+@media(max-width:660px){
+ .customer-reviews-page{padding-top:34px;padding-bottom:50px}
+ .customer-reviews-shell{width:calc(100% - 30px)}
+ .customer-reviews-page nav{display:none}
+ .customer-reviews-page h1{font-size:30px;line-height:35px;padding-bottom:14px}
+ .customer-reviews-page .customer-reviews-note{margin:12px 0 15px}
+ .customer-reviews-grid{grid-template-columns:minmax(0,1fr)}
+ .customer-reviews-grid[data-expanded=false] .customer-review-card:nth-child(n+4){display:none}
+ .customer-review-poster{aspect-ratio:auto;height:185px}
+ .customer-review-copy{min-height:273px;padding:18px 20px}
+ .customer-reviews-more{width:100%;margin-top:20px}
+}
+.customer-review-poster :is(.customer-review-photo,.customer-review-photo-label){display:none}
+.customer-review-card:has(details[open]) .customer-review-poster :is(.customer-review-mark,.customer-review-label){display:none}
+.customer-review-card:has(details[open]) .customer-review-poster .customer-review-photo{position:absolute;display:block;inset:0;width:100%;height:100%;object-fit:cover;opacity:1}
+.customer-review-card:has(details[open]) .customer-review-poster .customer-review-photo-label{display:block}

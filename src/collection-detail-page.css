@@ -1,0 +1,61 @@
+.wrap.catalog-fig.collection-detail{width:min(1400px,calc(100% - 60px));padding-top:30px;padding-bottom:78px}
+.collection-detail .crumbs{margin:0 0 25px;line-height:16px}
+.collection-detail h1{padding:0 0 25px;margin:0 0 39px;line-height:1.17}
+.collection-detail .collection-detail-filter{min-height:370px;gap:24px;padding-top:20px;align-items:start}
+.collection-makes{margin:0;border:0;padding:0;min-width:0}
+.collection-makes>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(8,minmax(30px,auto));gap:6px 9px}
+.collection-makes label{display:flex;align-items:center;gap:7px;min-width:0;font-size:13px;line-height:1.2;cursor:pointer}
+.collection-makes label:has(input:disabled){cursor:default;color:#626262}
+.collection-makes label span{overflow-wrap:anywhere}
+.collection-makes input{margin:0;flex:none;width:18px;height:18px;accent-color:#ca0100}
+.collection-detail-results{margin-top:7px}
+.collection-result-line{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px;color:#555;font-size:13px}
+.collection-result-line p{margin:0}
+.collection-result-line a{color:#9d0000;text-decoration:underline;text-underline-offset:3px}
+.collection-detail .catalog-fig-card{min-height:400px}
+.collection-detail .catalog-more{width:min(100%,270px);text-transform:none;margin-top:39px}
+.collection-detail-guide{margin:38px 0 52px}
+.collection-detail-guide h2,.collection-related-head h2{margin:0;font-size:clamp(27px,2.6vw,50px);line-height:1.13}
+.collection-detail-guide p{margin:10px 0 0;font-size:16px;line-height:1.5;color:#4e4e4e;max-width:110ch}
+.collection-related-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:53px}
+.collection-related-head>div{display:flex;gap:9px;flex:none}
+.collection-related-head button{display:grid;place-items:center;border:0;width:45px;height:45px;font-size:25px;line-height:1;border-radius:6px;background:#fff;color:#242424;box-shadow:0 2px 14px #0001}
+.collection-related-head button+button{color:white;background:#ca0100}
+.collection-related-rail{position:relative;display:grid;grid-auto-columns:calc((100% - 60px) / 3);grid-auto-flow:column;gap:30px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:none}
+.collection-related-rail .abc-collection-tile{scroll-snap-align:start}
+.collection-related-rail a:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+@media(max-width:1100px){
+ .collection-detail .collection-detail-filter{display:grid;grid-template-columns:1fr;padding:0}
+ .collection-makes>div{gap:5px 14px}
+ .collection-detail .catalog-filter.collection-range>.button{grid-column:2;grid-row:3}
+}
+@media(max-width:850px){
+ .collection-makes>div{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(13,minmax(27px,auto))}
+ .collection-related-rail{gap:16px;grid-auto-columns:calc((100% - 16px) / 2)}
+ .collection-related-head{margin-bottom:27px}
+}
+@media(max-width:660px){
+ .wrap.catalog-fig.collection-detail{width:calc(100% - 30px);padding-top:34px;padding-bottom:50px}
+ .collection-detail h1{font-size:30px;line-height:35px;padding-bottom:14px;margin-bottom:12px}
+ .collection-detail .collection-detail-filter{gap:15px}
+ .collection-makes>div{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(19,minmax(30px,auto));gap:0 10px}
+ .collection-makes label{font-size:13px}
+ .collection-detail .catalog-filter.collection-range{grid-template-columns:minmax(0,1fr);padding:17px 20px 20px;gap:10px;min-height:387px;align-content:space-between}
+ .collection-detail .collection-range :is(.catalog-fig-choices,.button){grid-column:1!important;grid-row:auto!important}
+ .collection-range .catalog-fig-choices{grid-template-columns:minmax(0,1fr);gap:10px}
+ .collection-detail .catalog-fig-grid{grid-template-columns:minmax(0,1fr)}
+ .collection-detail .catalog-fig-card{min-height:347px;padding:14px;grid-template-rows:52px minmax(105px,1fr) auto auto auto}
+ .collection-detail .catalog-card-picture{min-height:110px}
+ .collection-detail .catalog-card-specs{margin-bottom:7px}
+ .collection-detail .catalog-card-actions :is(a,button){min-height:39px}
+ .collection-detail .catalog-more{width:100%;margin-top:20px}
+ .collection-detail-guide{margin:39px 0 41px}
+ .collection-detail-guide p{font-size:15px}
+ .collection-related-head{margin-bottom:24px}
+ .collection-related-head>div{gap:5px}
+ .collection-related-head button{width:34px;height:34px}
+ .collection-related-rail{gap:10px;grid-auto-columns:100%}
+}
+@media(min-width:1101px){
+ .collection-detail .catalog-card-picture{min-height:158px}
+}

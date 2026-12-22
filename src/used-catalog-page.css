@@ -1,0 +1,25 @@
+.used-catalog .catalog-fig-select{min-height:391px}
+.used-catalog .used-catalog-fields{row-gap:10px}
+.used-catalog .used-catalog-fields select{min-height:45px}
+.used-catalog-summary{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 10px;padding-top:8px;font-size:13px;color:#353535}
+.used-catalog-summary a{color:#980000;text-decoration:underline}
+.used-catalog-note{margin:3px 0 10px;color:#555;font-size:12px}
+.used-catalog .favorite-used-card{padding:0;min-height:593px;gap:0;border:0;border-radius:23px;overflow:hidden;display:grid;grid-template-rows:290px 1fr;box-shadow:0 0 27px #2025281c}
+.used-catalog .lower-blog{width:100%;margin-top:55px}
+.used-catalog .catalog-guide{margin-top:45px}
+@media(min-width:721px) and (max-width:1050px){#root:has(.used-catalog)>.source-header :is(.source-main,.source-low){height:61px}}
+@media(max-width:1100px){
+ .used-catalog .catalog-fig-select{min-height:0}
+ .used-catalog .used-catalog-filter{grid-template-columns:minmax(0,2fr) minmax(105px,1fr)}
+ .used-catalog .used-catalog-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .used-catalog .used-catalog-fields select{min-height:41px}
+ .used-catalog .used-catalog-filter>.button{grid-row:3;grid-column:2;align-self:end}
+ .used-catalog .favorite-used-card{min-height:481px;grid-template-rows:195px 1fr;border-radius:20px}
+}
+@media(max-width:600px){
+ .used-catalog .used-catalog-filter{grid-template-columns:minmax(0,1fr);min-height:537px}
+ .used-catalog .used-catalog-fields{grid-template-columns:minmax(0,1fr)}
+ .used-catalog .used-catalog-fields select{min-height:65px}
+ .used-catalog .used-catalog-filter>.button{grid-row:auto;grid-column:1}
+ .used-catalog .favorite-used-card{min-height:516px;grid-template-rows:220px 1fr}
+}

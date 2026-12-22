@@ -1,0 +1,66 @@
+/* ABC Auto +.fig: homepage frames 1565:19833 (768), 1565:45078 / 45679 (320).
+   Reflow rather than scaling. Desktop and non-home routes use their existing styles. */
+@media(max-width:1050px){
+ .abc-home{--home-edge:clamp(15px,calc(15px + (100vw - 600px) * .089286),30px)}
+ .abc-home .quick-full{width:calc(100% - 2 * var(--home-edge));margin:28px auto 0;grid-template-columns:minmax(0,1fr);gap:13px;background:none;border-radius:0;overflow:visible}
+ .abc-home .quick-brands{padding:0;border:0}
+ .abc-home .brand-directory{gap:10px}
+ .abc-home .brand-column a{min-height:43px;padding:0;font-size:14px}
+ .abc-home .brand-column a img{width:clamp(28px,5vw,38px);height:38px}
+ .abc-home .quick-form{padding:34px 35px 35px;border-radius:20px;background:#f7f7f7;gap:15px}
+ .abc-home .quick-form h2{font-size:25px;line-height:1.16;text-wrap:initial}
+ .abc-home .quick-form .fields select,.abc-home .quick-form .button{min-height:65px}
+ .abc-home .quick-form .button{border-radius:6px}
+ .abc-home .quick-form .range{font-size:14px}
+ .abc-home .quick-form .range input{min-height:34px}
+ .abc-home .front-stock .stock-price-note{margin-inline:var(--home-edge)}
+}
+@media(min-width:661px) and (max-width:1050px){
+ #root:has(.abc-home)>.source-header .source-main,#root:has(.abc-home)>.source-header .source-low{height:61px}
+ .abc-home .quick-full{gap:17px}
+ .abc-home .quick-form{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;column-gap:10px}
+ .abc-home .quick-form :is(h2,.range){grid-column:1/-1}
+ .abc-home .quick-form .fields{grid-column:span 2}
+ .abc-home .front-stock>h2{margin-bottom:12px}
+}
+@media(max-width:660px){
+ .abc-home .brand-directory{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .abc-home .brand-column a{min-height:31px;font-size:clamp(12px,3.5vw,14px);line-height:1.15}
+ .abc-home .quick-full{gap:25px}
+ .abc-home .quick-form{padding:17px 20px 20px;gap:15px}
+ .abc-home .quick-form h2{font-size:22px}
+ .abc-home .quick-form .fields{grid-template-columns:minmax(0,1fr)}
+ .abc-home .quick-form .fields select{font-size:16px}
+}
+@media(max-width:600px){
+ .abc-home .quick-full{margin-top:12px}
+ .abc-home .front-stock>h2{margin-bottom:10px}
+ .abc-home .front-stock .stock-price-note{margin-bottom:19px}
+ .abc-home .front-stock-more :is(a,button){min-height:50px}
+ .abc-home .fig-credit{padding-bottom:30px;min-height:1268px}
+ .abc-home .fig-credit-grid{row-gap:16px}
+ .abc-home .fig-credit h2{white-space:normal}
+ .abc-home .fig-credit-selection select{min-height:65px}
+ .abc-home .fig-credit-submit{gap:12px}
+ .abc-home .fig-credit-submit p{font-size:14px}
+ .abc-home .credit-feedback:empty{display:none}
+ .abc-home .trust-maps{grid-template-columns:none;grid-auto-columns:calc(100% - 20px);grid-auto-flow:column;gap:10px;margin:20px 0 0;padding:0 5px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scroll-padding-inline:5px;scrollbar-width:none}
+ .abc-home .trust-maps>*{scroll-snap-align:start}
+ .abc-home .lower-company>p,.abc-home .dealer-intro [role=tabpanel],.abc-home .dealer-intro p{min-height:0}
+ .abc-home .lower-company>p{margin:19px 0 30px}
+ .abc-home .lower-partners .lower-strip{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;grid-auto-flow:row;padding-inline:15px;overflow:visible}
+ .abc-home .lower-partners .partner-tile{height:auto;min-height:76px;gap:3px}
+ .abc-home .lower-partners .partner-tile small{font-size:12px}
+ .abc-home .lower-map-tools button{width:44px;height:44px}
+ .lower-footer.joins-map .lower-footer-top>div{align-items:stretch}
+ .lower-footer.joins-map .lower-footer-top :is(button,a){display:flex;align-items:center;min-height:44px}
+}
+@media(max-width:380px){
+ .abc-home .front-stock-grid,.abc-home .front-collections-rail,.abc-home .fig-special-rail,.abc-home :is(.lower-blog,.lower-reviews,.lower-trust) :is(.lower-strip,.review-cards){grid-auto-columns:calc(100% - 20px)}
+}
+
+@media(min-width:661px) and (max-width:1100px){
+ .abc-home .fig-credit{padding-block:22px}
+ .abc-home .fig-credit h2{margin-bottom:20px}
+ .abc-home .fig-credit-selection{margin-bottom:24px}
+}

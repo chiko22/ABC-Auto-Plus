@@ -1,0 +1,44 @@
+.favorites-fig .favorite-used-grid .favorite-used-card{padding:0;min-height:593px;gap:0;border:0;border-radius:23px;overflow:hidden;display:grid;grid-template-rows:290px 1fr;box-shadow:0 0 27px #2025281c}
+.favorite-used-photo{position:relative;min-width:0;isolation:isolate;touch-action:pan-y;background:#f3f3f3}
+.favorite-used-photo>img{width:100%;height:100%;object-fit:contain;object-position:center}
+.favorite-used-tools{position:absolute;right:12px;top:12px;display:flex;gap:7px}
+.favorite-used-tools button,.favorite-used-arrows button{width:33px;height:33px;display:grid;place-items:center;border:1px solid #e4e4e4;border-radius:50%;background:#fff;color:#333;padding:0}
+.favorite-used-tools button[aria-pressed=true]{color:#ca0100}
+.favorite-used-heart[aria-pressed=true] svg{fill:#ca0100}
+.favorite-used-arrows{position:absolute;inset-inline:10px;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;pointer-events:none}
+.favorite-used-arrows button{pointer-events:auto;font-size:22px;line-height:1}
+.favorite-used-dots{position:absolute;inset:auto 12px 6px;display:flex;gap:5px;justify-content:center}
+.favorite-used-dots button{width:34px;border:0;background:none;height:20px;padding:0 2px;display:grid;place-items:center}
+.favorite-used-dots button::after{content:'';width:100%;height:4px;background:#fff;border:1px solid #6c6c6c;border-radius:6px}
+.favorite-used-dots button[aria-current=true]::after{background:#ca0100;border-color:#ca0100}
+.favorite-used-copy{padding:15px 21px 20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.favorite-used-copy h3{font-size:23px;line-height:1.15;overflow-wrap:anywhere}
+.favorite-used-copy h3 a:hover{text-decoration:underline}
+.favorite-used-kicker{font-size:13px;color:#575757}
+.favorite-used-copy dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 13px;margin:3px 0}
+.favorite-used-copy dl>div{display:flex;flex-wrap:wrap;gap:2px 4px;align-items:baseline;min-width:0;font-size:13px;line-height:1.28}
+.favorite-used-copy dt{color:#585858}.favorite-used-copy dd{font-weight:700;overflow-wrap:anywhere}
+.favorite-used-value{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-top:auto}
+.favorite-used-value strong{font-size:24px;white-space:nowrap}
+.favorite-used-value small{color:#545454}
+.favorite-used-actions :is(a,button){min-height:46px}
+.favorite-used-note{margin-top:20px}
+.favorite-used-toggle{margin-top:3px;text-decoration:underline}
+@media(max-width:1100px){
+ .favorites-fig .favorite-used-grid .favorite-used-card{min-height:481px;grid-template-rows:207px 1fr;border-radius:20px}
+ .favorite-used-copy{padding:11px 15px 15px;gap:7px}
+ .favorite-used-copy h3{font-size:20px}
+ .favorite-used-value strong{font-size:20px}
+ .favorite-used-actions :is(a,button){min-height:38px}
+}
+@media(max-width:600px){
+ .favorites-fig .favorite-used-grid .favorite-used-card{min-height:516px;grid-template-rows:220px 1fr}
+ .favorite-used-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 0}
+ .favorite-used-actions>:first-child{grid-column:1/-1;min-height:43px}
+ .favorite-used-actions>:nth-child(2){margin:0;padding-left:7px}
+ .favorite-used-copy dl>div{font-size:12px}
+}
+.favorite-used-tools button:disabled{opacity:.55;cursor:not-allowed}
+.favorite-used-card .favorite-used-actions :is(a,button){min-height:46px}
+@media(max-width:1100px){.favorite-used-card .favorite-used-actions :is(a,button){min-height:38px}}
+@media(max-width:600px){.favorite-used-card .favorite-used-actions>:first-child{min-height:43px}}

@@ -1,0 +1,60 @@
+ABC Auto+ · дополнительные фотографии учебной автовитрины
+Фотографии показывают примеры модели. Они не подтверждают цвет, год, комплектацию или наличие машины.
+Фотографии с Wikimedia Commons и их локальные WebP-версии (включая миниатюры) остаются под лицензиями, указанными для каждой фотографии.
+Изменения: коррекция ориентации по EXIF, уменьшение без обрезки и перекодирование в WebP. Исходное фото Rio предоставлено Wikimedia Commons уже в кадрированной версии.
+
+octavia-d.webp + octavia-d-thumb.webp
+AIMHO'S REBELLION 8490s · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:2020_%C5%A0koda_Octavia_III_Facelift_Ambition_trim_rear_view_in_Brunei.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+octavia-c.webp + octavia-c-thumb.webp
+KGC626 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:%C5%A0koda_Octavia_Mk3_Facelift.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+rio-a.webp + rio-a-thumb.webp
+Milhouse35 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Kia_Rio_FL_2020_Russian_(cropped).jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+camry-a.webp + camry-a-thumb.webp
+Damian B Oh · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Toyota_Camry_Hybrid_LE_XV70_FL_Platinum_White_Pearl_Mica_(4).jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+camry-b.webp + camry-b-thumb.webp
+JamesYoung8167 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Toyota_Camry_XV70_facelift_Sanming_01_2022-08-13.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+rav4-a.webp + rav4-a-thumb.webp
+Damian B Oh · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Toyota_ray4_xa50_grey_(2).jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+rav4-b.webp + rav4-b-thumb.webp
+Damian B Oh · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Toyota_rav4_xa50_grey_(1).jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+mazda3-a.webp + mazda3-a-thumb.webp
+Tokumeigakarinoaoshima · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Mazda3_SEDAN_20S_L_Package_2WD_(5BA-BPFP)_rear.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+mazda3-b.webp + mazda3-b-thumb.webp
+Tokumeigakarinoaoshima · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Mazda3_SEDAN_20S_L_Package_2WD_(5BA-BPFP)_front.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+karoq-a.webp + karoq-a-thumb.webp
+AIMHO'S REBELLION 8490s · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:2021_SKODA_Karoq_1.5_TSI_blue_rear_view_in_Brunei.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+karoq-b.webp + karoq-b-thumb.webp
+AIMHO'S REBELLION 8490s · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:2021_SKODA_Karoq_1.5_TSI_blue_front_view_in_Brunei.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+

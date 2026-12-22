@@ -1,0 +1,2 @@
+:is(.fig-credit-down,.express-fields,.taxi-credit-calc-fields) input[aria-invalid="true"]{border-color:#b00000}
+small.finance-amount-error:is([role="alert"]){color:#9c0000;display:block;min-width:0;font-weight:600;line-height:1.35}

@@ -1,0 +1,57 @@
+.abc-contacts-page{padding:33px 0 83px;color:#242424}
+.abc-contacts-shell{width:min(calc(100% - 60px),1400px);margin-inline:auto;min-width:0}
+.abc-contacts-page :is(h1,h2,p,figure){margin:0}
+.abc-contacts-page nav{display:flex;align-items:center;gap:8px;color:#555;font-size:13px;margin-bottom:20px}
+.abc-contacts-page nav a:hover{text-decoration:underline}
+.abc-contacts-page h1{font-size:clamp(42px,3.7vw,70px);line-height:1.13;padding-bottom:25px;border-bottom:1px solid #e8e8e8}
+.abc-contacts-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:59px 0 58px;min-height:135px}
+.abc-contacts-summary section{display:grid;grid-template-columns:31px minmax(0,1fr);gap:21px;align-items:start}
+.abc-contacts-summary h2{font-size:24px;line-height:1.2}
+.abc-contacts-summary p{margin:7px 0 0;font-size:17px;color:#555;line-height:1.4;max-width:30ch}
+.abc-contacts-summary .link-button{display:inline-block;margin-top:8px;padding:0;color:#a90000;text-underline-offset:3px}
+.abc-contacts-mark{display:grid;place-items:center;color:white;background:#ca0100;width:30px;height:30px;border-radius:50%}
+.abc-contacts-mark svg{width:19px;height:19px}
+.abc-contacts-map{position:relative;height:478px;border-radius:15px;scroll-margin-top:15px}
+.abc-contacts-map .lower-map-viewport{height:100%;border-radius:inherit}
+.abc-contacts-map>p{position:absolute;z-index:1;right:10px;bottom:9px;border-radius:5px;padding:6px 9px;background:#fff;color:#484848;max-width:calc(100% - 20px);font-size:12px;line-height:1.26;pointer-events:none}
+.abc-contacts-map .lower-map-help{bottom:40px}
+.abc-contacts-about{margin-top:73px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:30px}
+.abc-contacts-about h2{font-size:clamp(27px,2.26vw,42px);line-height:1.13}
+.abc-contacts-about p{max-width:550px;line-height:1.48;margin:13px 0 12px}
+.abc-contacts-gallery{position:relative;min-width:0}
+.abc-contacts-photo{position:relative;overflow:hidden;aspect-ratio:685/382;background:#eee;border-radius:13px}
+.abc-contacts-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.abc-contacts-photo-arrows{position:absolute;left:10px;right:10px;top:44%;display:flex;justify-content:space-between;pointer-events:none}
+.abc-contacts-photo-arrows button{pointer-events:auto;background:#fff;border:0;border-radius:7px;font-size:20px;width:38px;height:38px;color:#a90000}
+.abc-contacts-photo-dots{position:absolute;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;left:16px;right:16px;bottom:25px}
+.abc-contacts-photo-dots button{height:30px;position:relative;border:0;background:transparent;padding:0}
+.abc-contacts-photo-dots button::before{content:'';position:absolute;inset:12px 0;border-radius:4px;background:#fffc}
+.abc-contacts-photo-dots button[aria-pressed=true]::before{background:#ca0100}
+.abc-contacts-gallery figcaption{margin-top:6px;color:#555;font-size:13px}
+@media(min-width:721px) and (max-width:1050px){#root:has(.abc-contacts-page)>.source-header :is(.source-main,.source-low){height:61px}}
+@media(max-width:1100px){
+ .abc-contacts-summary{margin:36px 0 35px;min-height:116px}
+ .abc-contacts-summary section{gap:10px}
+ .abc-contacts-summary h2{font-size:20px}
+ .abc-contacts-summary p{font-size:14px}
+ .abc-contacts-map{height:386px}
+ .abc-contacts-about{margin-top:46px}
+}
+@media(max-width:660px){
+ .abc-contacts-page{padding:34px 0 49px}
+ .abc-contacts-shell{width:calc(100% - 30px)}
+ .abc-contacts-page nav{display:none}
+ .abc-contacts-page h1{font-size:30px;line-height:35px;padding-bottom:14px}
+ .abc-contacts-summary{grid-template-columns:minmax(0,1fr);gap:20px;margin:23px 0 31px}
+ .abc-contacts-summary section{gap:15px}
+ .abc-contacts-summary h2{font-size:19px}
+ .abc-contacts-map{height:386px}
+ .abc-contacts-about{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:39px}
+ .abc-contacts-photo{aspect-ratio:290/187}
+}
+
+/* Smoothly pan/zoom between crops of the same showroom photograph. */
+@media (prefers-reduced-motion: no-preference){
+ .abc-contacts-photo img{transition:transform 560ms cubic-bezier(.22,.61,.36,1),transform-origin 560ms cubic-bezier(.22,.61,.36,1),object-position 560ms cubic-bezier(.22,.61,.36,1)}
+ .abc-contacts-photo-dots button::before{transition:background-color 240ms ease}
+}

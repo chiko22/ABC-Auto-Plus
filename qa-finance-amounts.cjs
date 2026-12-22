@@ -1,0 +1,96 @@
+const assert=require('node:assert/strict')
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
+const {pathToFileURL}=require('node:url')
+const {resolve}=require('node:path')
+const url=pathToFileURL(resolve(process.env.QA_DIST||'dist','index.html')).href
+
+async function assertInvalid(field,run,result){
+ for (const raw of ['-300000','100,50','100.50','9999999999']){
+  await field.fill(raw)
+  assert.equal(await field.inputValue(),raw)
+  assert.equal(await field.getAttribute('aria-invalid'),'true')
+  const id=await field.getAttribute('aria-describedby')
+  assert(id)
+  assert.match(await field.page().locator('#'+id).innerText(),/целое число рублей/)
+  assert(await run.isDisabled())
+  assert.equal(await result.count(),0)
+ }
+}
+
+;(async()=>{
+ const browser=await chromium.launch(process.env.CHROMIUM_BIN?{executablePath:process.env.CHROMIUM_BIN,args:['--no-sandbox','--disable-dev-shm-usage']}: {})
+ try{
+  const page=await browser.newPage({viewport:{width:390,height:850},reducedMotion:'reduce',offline:true})
+  page.setDefaultTimeout(30000)
+  const go=route=>page.goto(url+route,{waitUntil:'domcontentloaded'})
+  const browserErrors=[]
+  page.on('pageerror',err=>browserErrors.push(err.message))
+  await go('#/car/toyota-camry/credit')
+  await page.getByRole('button',{name:'Учесть Trade-in',exact:true}).click()
+  const model=page.locator('.model-credit-page')
+  const modelRun=model.getByRole('button',{name:'Рассчитать сумму кредита',exact:true})
+  const resultModel=model.locator('.express-result')
+  const estimate=model.getByLabel('Подтверждённая вами оценка, ₽',{exact:true})
+  await modelRun.click()
+  assert.equal(await resultModel.count(),1)
+  await assertInvalid(estimate,modelRun,resultModel)
+  await estimate.fill('300\u202f000')
+  await modelRun.click()
+  assert.match(await resultModel.innerText(),/2\s289\s000\s₽/)
+
+  await go('#/taxi')
+  const taxi=page.locator('.taxi-credit-calculator')
+  await taxi.getByLabel('Марка',{exact:true}).selectOption('Kia')
+  await taxi.getByLabel('Модель',{exact:true}).selectOption({index:1})
+  const taxiRun=taxi.getByRole('button',{name:'Посмотреть расчёт'})
+  const resultTaxi=taxi.locator('.taxi-credit-output')
+  const cost=taxi.getByLabel('Цена автомобиля, ₽',{exact:true})
+  const contribution=taxi.getByLabel('Первоначальный взнос, ₽',{exact:true})
+  await assertInvalid(cost,taxiRun,resultTaxi)
+  await cost.fill('1\u00a0000\u00a0000')
+  await assertInvalid(contribution,taxiRun,resultTaxi)
+  await contribution.fill('300 000')
+  await taxiRun.click()
+  assert.match(await resultTaxi.innerText(),/700\s000\s₽/)
+
+  for (const variant of ['express','trade-in']){
+   await go('#/credit/'+variant)
+   const program=page.locator('.express-page')
+   await program.getByLabel('Марка будущего автомобиля').selectOption('Toyota')
+   await program.getByLabel('Модель будущего автомобиля').selectOption('Camry')
+   await program.getByLabel('Комплектация будущего автомобиля').selectOption('toyota-camry')
+   const run=program.getByRole('button',{name:'Посмотреть расчёт',exact:true})
+   const result=program.locator('.express-result')
+   if(variant==='trade-in'){
+    const trade=program.getByLabel('Предполагаемая сумма зачёта, ₽',{exact:true})
+    await assertInvalid(trade,run,result)
+    await trade.fill('100 000')
+    await program.getByRole('button',{name:'Добавить кредит',exact:true}).click()
+   }
+   const down=program.getByLabel('Первоначальный взнос, ₽',{exact:true})
+   await assertInvalid(down,run,result)
+   await down.fill('300 000')
+   await run.click()
+   assert.match(await result.innerText(),variant==='trade-in'?/2\s189\s000\s₽/:/2\s289\s000\s₽/)
+  }
+
+  await go('#/?section=autocredit')
+  const front=page.locator('#autocredit')
+  await front.getByLabel('Марка автомобиля для автокредита').selectOption('Toyota')
+  await front.getByLabel('Модель автомобиля для автокредита').selectOption('Camry')
+  await front.getByLabel('Комплектация для автокредита').selectOption('toyota-camry')
+  const frontDown=front.getByRole('textbox',{name:/Первоначальный.*взнос/})
+  const frontRun=front.getByRole('button',{name:'Посмотреть расчёт'})
+  const frontResult=page.getByRole('dialog',{name:'Параметры расчёта'})
+  await assertInvalid(frontDown,frontRun,frontResult)
+  await frontDown.press('Tab')
+  assert(await frontRun.isDisabled())
+  assert.equal(await frontDown.inputValue(),'9999999999')
+  await frontDown.fill('300 000')
+  await frontDown.press('Enter')
+  await frontRun.click()
+  assert.match(await frontResult.innerText(),/2\s289\s000\s₽/)
+  assert.deepEqual(browserErrors,[])
+  console.log('PASS finance amount validation: signs, fractions, length, grouped rubles, disabled and hidden results across five forms')
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

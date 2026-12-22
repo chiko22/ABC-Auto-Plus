@@ -1,0 +1,87 @@
+.insurance-page h2{font-size:clamp(26px,2.5vw,47px);line-height:1.12;margin:0 0 17px;text-wrap:balance}
+.insurance-shell{width:min(100% - 60px,1400px);margin-inline:auto}
+.insurance-hero{width:min(100% - 50px,1870px);margin:0 auto;min-height:600px;border-radius:20px;background:#1a2b37 var(--insurance-hero) center/cover no-repeat;color:white;position:relative;isolation:isolate;overflow:hidden}
+.insurance-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#101f2be0 0%,#13253280 43%,transparent 78%);z-index:-1}
+.insurance-hero-inner{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;position:relative;padding:68px 0 110px;min-height:600px}
+.insurance-crumbs{position:absolute;top:28px;left:0;display:flex;gap:9px;align-items:center;color:#f2f5f7;font-size:14px}
+.insurance-crumbs a:hover{text-decoration:underline}
+.insurance-hero h1{max-width:655px;font-size:clamp(40px,4vw,72px);line-height:1.05;margin:0 0 18px;text-wrap:balance}
+.insurance-hero-inner>p{max-width:480px;font-size:19px;line-height:1.45}
+.insurance-hero ul,.insurance-osago ul,.insurance-kasko ul{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}
+.insurance-hero ul{grid-template-columns:repeat(3,minmax(0,1fr));max-width:630px;width:100%;margin:26px 0 0;gap:12px}
+.insurance-hero li,.insurance-osago li,.insurance-kasko li{display:flex;gap:8px;align-items:flex-start;min-width:0}
+.insurance-hero li svg,.insurance-osago li svg,.insurance-kasko li svg{color:#ca0100;flex:none}
+.insurance-hero li{font-size:15px}
+.insurance-picker{position:relative;min-height:160px;margin-top:-82px;border-radius:19px;background:#f7f7f7;border:1px solid #e8e8e8;padding:24px 28px;display:grid;grid-template-columns:1fr .8fr 1.12fr 1fr;gap:12px;align-items:center;box-shadow:0 8px 26px #21212113}
+.insurance-picker h2{font-size:clamp(19px,1.45vw,28px);margin:0 0 7px}
+.insurance-picker p{font-size:13px;color:#555}
+.insurance-picker label{display:grid;gap:6px;color:#444;min-width:0;font-size:13px}
+.insurance-picker select{width:100%;min-height:54px;border:1px solid #dbdbdb;border-radius:7px;color:#292929;background:#fff;padding:0 9px;font-size:15px}
+.insurance-picker .button{min-height:58px;align-self:center}
+.insurance-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:46px}
+.insurance-types article{display:grid;grid-template-columns:30% minmax(0,1fr) minmax(95px,auto);align-items:center;gap:13px;background:#f4f4f4;border-radius:14px;min-height:151px;padding:16px 20px}
+.insurance-types h2{font-size:24px;margin:0 0 7px}
+.insurance-types p{font-size:14px;color:#414141}
+.insurance-types .button{min-height:47px}
+.insurance-type-art{min-width:0;height:120px;display:grid;align-items:end;position:relative}
+.insurance-type-art img{width:100%;height:95px;object-fit:contain;object-position:bottom right;z-index:1}
+.insurance-type-art img+img{width:57%;height:115px;position:absolute;top:0;left:0;z-index:0}
+.insurance-osago{margin-top:58px;display:grid;grid-template-columns:1fr .98fr;align-items:center;gap:clamp(22px,5vw,70px)}
+.insurance-osago h2{margin-bottom:10px}.insurance-osago h3{font-size:22px;margin-top:19px}
+.insurance-osago p,.insurance-osago li,.insurance-kasko li{color:#454545;font-size:16px}
+.insurance-osago img{width:100%;height:min(32vw,493px);object-fit:contain}
+.insurance-osago .button,.insurance-kasko .button{min-height:55px}
+.insurance-kasko,.insurance-resources{margin-top:58px}
+.insurance-kasko>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.insurance-kasko article{display:flex;flex-direction:column;align-items:flex-start;padding:24px;border-radius:14px;background:#f4f4f4;min-height:285px}
+.insurance-kasko h3{font-size:24px}
+.insurance-kasko .button{margin-top:auto}
+.insurance-resources>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.insurance-resources a{min-height:100px;display:grid;align-content:center;gap:6px;padding:12px 17px;border:1px solid #eee;background:#f7f7f7;border-radius:10px}
+.insurance-resources a strong{font-size:19px;color:#9e0018}
+.insurance-resources a small{color:#444;font-size:13px}
+.insurance-resources a:hover{text-decoration:underline}
+.insurance-disclaimer{margin-top:18px;margin-bottom:55px;color:#505050;font-size:14px}
+.insurance-dialog p{margin:10px 0}
+.insurance-dialog li{margin-bottom:6px}
+@media(min-width:721px) and (max-width:1050px){#root:has(.insurance-page)>.source-header :is(.source-main,.source-low){height:61px}}
+@media(max-width:1100px){
+ .insurance-hero{width:calc(100% - 60px)}
+ .insurance-hero,.insurance-hero-inner{min-height:360px}
+ .insurance-hero-inner{width:calc(100% - 70px);padding:33px 0 53px}
+ .insurance-crumbs{display:none}
+ .insurance-hero h1{font-size:clamp(34px,5vw,49px);max-width:75%;margin-bottom:10px}
+ .insurance-hero-inner>p{font-size:15px;max-width:65%}
+ .insurance-hero ul{width:min(85%,520px);gap:7px;margin-top:13px}
+ .insurance-hero li{font-size:12px}
+ .insurance-picker{margin-top:-36px;min-height:168px;padding:15px 19px;grid-template-columns:.9fr .85fr 1.15fr;gap:10px}
+ .insurance-picker .button{grid-column:1/-1;justify-self:end;min-height:47px}
+ .insurance-types{margin-top:20px;gap:15px}
+ .insurance-types article{grid-template-columns:1fr;padding:16px;min-height:245px}
+ .insurance-type-art{width:148px;max-width:100%;height:79px}
+ .insurance-type-art img{height:68px}
+ .insurance-type-art img+img{height:76px}
+ .insurance-osago{gap:12px;margin-top:40px}
+ .insurance-osago img{height:220px}
+ .insurance-kasko>div{gap:10px}
+ .insurance-kasko article{padding:16px}
+}
+@media(max-width:660px){
+ .insurance-shell,.insurance-hero{width:calc(100% - 30px)}
+ .insurance-hero{margin-top:11px;background-position:58% center}
+ .insurance-hero::before{background:linear-gradient(180deg,#101f2bd9 0%,#1325327e 57%,#131e2ad4 100%)}
+ .insurance-hero-inner{width:calc(100% - 40px);min-height:352px;padding:22px 0;justify-content:flex-start}
+ .insurance-hero h1,.insurance-hero-inner>p{max-width:none}
+ .insurance-hero h1{font-size:32px;line-height:1.05}
+ .insurance-hero ul{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:10px;margin-top:auto;padding-top:15px}
+ .insurance-picker{margin-top:12px;grid-template-columns:minmax(0,1fr);padding:16px 19px}
+ .insurance-picker .button{justify-self:stretch}
+ .insurance-types,.insurance-osago,.insurance-kasko>div{grid-template-columns:minmax(0,1fr)}
+ .insurance-types article{min-height:215px}
+ .insurance-osago img{height:180px;grid-row:1}
+ .insurance-kasko,.insurance-resources{margin-top:40px}
+ .insurance-kasko article{min-height:0}
+ .insurance-resources>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .insurance-resources a{padding:9px;overflow-wrap:anywhere}
+}
+.insurance-hero .insurance-taxi-quick{appearance:none;border:0;padding:0;background:none;color:#fff;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:24px;font-size:inherit}.insurance-hero .insurance-taxi-quick:focus-visible{outline-color:#fff}

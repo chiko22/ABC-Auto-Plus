@@ -1,0 +1,33 @@
+.techcenter-page{padding:33px 0 92px;color:#242424}
+.techcenter-shell{width:min(calc(100% - 60px),1400px);margin-inline:auto}
+.techcenter-page nav{display:flex;align-items:center;gap:8px;font-size:13px;color:#575757;margin-bottom:20px}
+.techcenter-page nav a:hover{text-decoration:underline}
+.techcenter-page :is(h1,h2,p){margin:0}
+.techcenter-page h1{font-size:clamp(42px,3.7vw,70px);line-height:1.13;padding-bottom:25px;border-bottom:1px solid #e8e8e8}
+.techcenter-intro{max-width:804px;margin:51px 0 87px;font-size:clamp(16px,1.04vw,20px);line-height:1.45}
+.techcenter-intro p+p{font-size:.92em;color:#555;margin-top:12px}
+.techcenter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 25px}
+.techcenter-service{min-width:0;min-height:164px}
+.techcenter-service h2{position:relative;min-height:44px;padding-left:53px;font-size:clamp(21px,1.65vw,31px);line-height:1.14;overflow-wrap:anywhere}
+.techcenter-service h2::before{content:'';position:absolute;top:.44em;left:0;width:31px;height:8px;border-radius:8px;background:#ca0100}
+.techcenter-service p{max-width:412px;line-height:1.46;font-size:clamp(15px,.95vw,18px)}
+.techcenter-service a{display:inline-block;margin-top:10px}
+@media(min-width:721px) and (max-width:1050px){#root:has(.techcenter-page)>.source-header :is(.source-main,.source-low){height:61px}}
+@media(max-width:1100px){
+ .techcenter-page{padding-bottom:65px}
+ .techcenter-intro{margin:32px 0 44px}
+ .techcenter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:27px}
+ .techcenter-service{min-height:0}
+ .techcenter-service h2{min-height:37px;padding-left:42px}
+ .techcenter-service h2::before{width:25px;height:6px}
+}
+@media(max-width:660px){
+ .techcenter-page{padding-top:34px;padding-bottom:49px}
+ .techcenter-shell{width:calc(100% - 30px)}
+ .techcenter-page nav{display:none}
+ .techcenter-page h1{font-size:30px;line-height:35px;padding-bottom:14px}
+ .techcenter-intro{margin:28px 0 41px;line-height:1.5}
+ .techcenter-grid{grid-template-columns:minmax(0,1fr);gap:27px}
+ .techcenter-service h2{padding-left:38px;margin-bottom:11px;font-size:20px;min-height:0}
+ .techcenter-service p{line-height:1.48}
+}

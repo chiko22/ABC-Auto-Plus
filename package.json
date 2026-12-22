@@ -1,0 +1,49 @@
+{
+  "name": "abc-auto-plus",
+  "version": "0.2.0",
+  "description": "ABC Auto+ responsive automotive catalog and SEO-ready portfolio website",
+  "scripts": {
+    "dev": "vite",
+    "predev": "node scripts/restore-release-assets.mjs",
+    "build": "tsc --noEmit && vite build --mode offline && node scripts/offline.mjs",
+    "prebuild": "node scripts/restore-release-assets.mjs",
+    "build:web": "tsc --noEmit && vite build --mode web",
+    "prebuild:web": "node scripts/restore-release-assets.mjs",
+    "preview": "vite preview",
+    "preview:web": "vite preview --mode web --outDir dist-web --host 127.0.0.1",
+    "qa": "node scripts/run-qa.mjs",
+    "qa:all": "node scripts/run-qa.mjs --all",
+    "qa:unit": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test qa-finance-amount.test.mjs",
+    "qa:web": "node scripts/verify-web.mjs",
+    "qa:web:routes": "node scripts/verify-web-routes.mjs",
+    "qa:web:server": "node scripts/verify-web-server.mjs",
+    "build:seo": "npm run build:web && node scripts/prerender.mjs",
+    "qa:seo": "node scripts/verify-seo-static.mjs",
+    "preview:seo": "node scripts/preview-seo.mjs",
+    "qa:web:paths": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test qa-web-paths.test.mjs",
+    "qa:performance": "node scripts/verify-performance.mjs",
+    "measure:performance": "node scripts/measure-performance.mjs",
+    "qa:schema": "node scripts/verify-structured-data.mjs",
+    "restore:web-assets": "node scripts/restore-web-assets.mjs",
+    "preqa:web": "node scripts/restore-web-assets.mjs",
+    "preqa:web:routes": "node scripts/restore-web-assets.mjs",
+    "preqa:web:server": "node scripts/restore-web-assets.mjs",
+    "prepreview:web": "node scripts/restore-web-assets.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.4",
+    "playwright": "1.62.1"
+  }
+}

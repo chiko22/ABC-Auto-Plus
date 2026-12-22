@@ -1,0 +1,88 @@
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
+const {pathToFileURL}=require('node:url'),{resolve}=require('node:path'),assert=require('node:assert/strict')
+const url=pathToFileURL(resolve(process.env.QA_DIST||'dist','index.html')).href
+const brands='Kia|Brilliance|Citroen|Ford|Haima|Lifan|Peugeot|UAZ|Hyundai|Changan|Datsun|Foton|Haval|Mazda|Ravon|Zotye|Škoda|Chery|Dongfeng|GAC|Honda|Mitsubishi|Renault|Volkswagen|CheryExeed|DW Hower|Geely|JAC|Nissan|SsangYong|Toyota|Chevrolet|FAW|Great Wall|Lada|Opel|Suzuki'.split('|')
+async function loadAll(p){while(await p.locator('.catalog-more').isVisible())await p.locator('.catalog-more').click()}
+;(async()=>{
+ const b=await chromium.launch(process.env.CHROMIUM_BIN?{executablePath:process.env.CHROMIUM_BIN,args:['--no-sandbox']}:{})
+ try {
+ const p=await b.newPage({viewport:{width:1440,height:900}})
+ const err=[]
+ p.setDefaultTimeout(5000)
+ p.on('pageerror',e=>err.push(e.message))
+ p.on('requestfailed',r=>err.push(r.url()))
+ p.on('request',r=>{if(/^https?:/.test(r.url()))err.push(r.url())})
+ const title=(s)=>p.getByRole('heading',{name:s,level:1})
+ await p.goto(url)
+ const directory=p.getByRole('navigation',{name:'Марки автомобилей'})
+ assert.deepEqual(await directory.getByRole('link').allTextContents(),brands)
+ assert.equal(await p.locator('.front-stock-grid .showcase-card').count(),6)
+ assert.equal(await p.locator('.quick-form button').innerText(),'Показать: 39')
+ const seen=new Set()
+ for(const brand of brands){
+  await directory.getByRole('link',{name:brand,exact:true}).click()
+  await title('Автомобили '+brand).waitFor()
+  assert.equal(await p.getByLabel('Марка',{exact:true}).inputValue(),brand)
+  const cards=p.locator('.car-card')
+  assert.equal(await cards.count(),['Toyota','Škoda'].includes(brand)?2:1,brand)
+  for(const card of await cards.all()){
+   const result=await card.evaluate(async e=>{
+    const img=e.querySelector('img');img.loading='eager';await img.decode()
+    return [e.querySelector('h3 a').textContent,e.querySelector('h3 a').href,img.naturalWidth,img.src]
+   })
+   assert(result[0].startsWith(brand+' '),String(result))
+   assert(result[2]>0);assert(!seen.has(result[3]),result[3]);seen.add(result[3])
+   await p.goto(result[1])
+   await title(result[0]).waitFor()
+   assert(await p.locator('.detail-art img').evaluate(async im=>{await im.decode();return im.naturalWidth}))
+   await p.getByRole('navigation',{name:'Навигационная цепочка'}).locator('[data-model-brand]').click()
+   await title('Автомобили '+brand).waitFor()
+   assert.equal(await p.getByLabel('Марка',{exact:true}).inputValue(),brand)
+  }
+  await p.locator('.source-logo').click();await directory.waitFor()
+ }
+ assert.equal(seen.size,39)
+ await p.goto(url+'#/catalog')
+ await title('Каталог автомобилей').waitFor()
+ await loadAll(p);assert.equal(await p.locator('.car-card').count(),39)
+ await p.getByLabel('Сортировка',{exact:true}).selectOption('low')
+ await p.waitForURL(/sort=low/)
+ const values=await p.locator('.car-price strong').allTextContents()
+ assert(values.map(s=>Number(s.replace(/\D/g,''))).every((n,i,a)=>i===0||a[i-1]<=n))
+ await p.getByLabel('Кузов',{exact:true}).selectOption('Пикап')
+ await p.locator('.catalog-filter button[type=submit]').click()
+ await p.waitForFunction(()=>new URLSearchParams(location.hash.split('?')[1]).get('body')==='Пикап')
+ await p.getByRole('heading',{name:'Foton Tunland'}).waitFor()
+ await p.getByRole('button',{name:'В избранное: Foton Tunland'}).click()
+ await p.goto(url+'#/favorites');await title('Избранное').waitFor()
+ await p.reload();await p.getByRole('heading',{name:'Foton Tunland'}).waitFor()
+ await p.goto(url+'#/catalog')
+ await p.getByRole('button',{name:'Поиск автомобиля',exact:true}).click()
+ await p.getByRole('searchbox').fill('Swift')
+ const found=p.locator('.source-search-results a')
+ assert.equal(await found.count(),1)
+ await found.locator('img').evaluate(async i=>{i.loading='eager';await i.decode()})
+ await found.click();await title('Suzuki Swift').waitFor()
+ for(const width of [320,360,390,428,600,768,1024,1280,1440,1920]){
+   await p.setViewportSize({width,height:900})
+   for(const route of ['#/catalog','#/car/great-wall-hover-h5', '#/car/foton-tunland', '#/']){
+     await p.goto(url+route)
+     await p.locator('h1').waitFor()
+     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width,route+' '+width)
+   }
+ }
+ await p.setViewportSize({width:1440,height:900})
+ await p.goto(url+'#/catalog')
+ await p.locator('.car-grid').waitFor()
+ await p.locator('.catalog-more').click()
+ await p.locator('.car-card:nth-child(7)').scrollIntoViewIfNeeded()
+ await p.locator('.car-card:nth-child(7) img').evaluate(i=>i.decode())
+ if(process.env.QA_SCREEN_DIR)await p.locator('.car-card:nth-child(7)').screenshot({path:require('node:path').join(process.env.QA_SCREEN_DIR,'abc-new-card.png')})
+ await p.setViewportSize({width:390,height:844})
+ await p.goto(url+'#/car/foton-tunland')
+ await p.locator('.detail-art img').evaluate(i=>i.decode())
+ if(process.env.QA_SCREEN_DIR)await p.screenshot({path:require('node:path').join(process.env.QA_SCREEN_DIR,'abc-new-detail.png')})
+ assert.deepEqual(err,[])
+ console.log('PASS: 37 brands, 39 unique images and detail pages, sorting/filters, search, favorites persistence, 40 responsive checks.')
+ }finally {await b.close()}
+})().catch(e=>{console.error(e);process.exit(1)})

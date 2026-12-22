@@ -1,0 +1,58 @@
+const assert=require('node:assert/strict')
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
+const {pathToFileURL}=require('node:url')
+const {resolve}=require('node:path')
+const url=pathToFileURL(resolve(process.env.QA_DIST||'dist','index.html')).href
+;(async()=>{
+ const b=await chromium.launch(process.env.CHROMIUM_BIN?{executablePath:process.env.CHROMIUM_BIN,args:['--no-sandbox']}: {})
+ try {
+  const p=await b.newPage({viewport:{width:1920,height:1000},offline:true,reducedMotion:'no-preference'})
+  const errors=[]
+  p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())})
+  const ready=async loc=>{await loc.waitFor();await loc.evaluate(e=>Promise.all(e.getAnimations().map(a=>a.finished.catch(()=>{}))))}
+  const nav=p.locator('#source-dropdown')
+  for(const width of [1920,768,320]){
+   await p.setViewportSize({width,height:900});await p.goto(url)
+   const trigger=width>1050?p.locator('.source-categories button').first():p.locator('.source-burger')
+   await trigger.waitFor()
+   const opening=await trigger.evaluate(e=>{e.click();return true});assert(opening)
+   await nav.waitFor();assert.equal(await nav.evaluate(e=>e.inert),false)
+   await ready(nav);assert.equal(await nav.evaluate(e=>getComputedStyle(e).opacity),'1')
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
+   await trigger.evaluate(e=>e.click())
+   assert(await nav.evaluate(e=>e.hidden&&e.inert))
+   await nav.waitFor({state:'hidden'})
+   await trigger.click();await ready(nav);await p.keyboard.press('Escape');await nav.waitFor({state:'hidden'})
+   console.log('Menu open/close '+width)
+  }
+  await p.goto(url+'#/selection/new')
+  const filter=p.locator('#selection-fields'),toggle=p.locator('.selection-filter-toggle'),select=filter.locator('select').first()
+  await toggle.click();assert(await filter.evaluate(e=>e.inert));await filter.waitFor({state:'hidden'})
+  await toggle.click();await ready(filter);assert.equal(await filter.evaluate(e=>e.inert),false)
+  await select.click()
+  const supported=await select.evaluate(e=>CSS.supports('appearance:base-select')&&CSS.supports('selector(select::picker(select))'))
+  if(supported){
+   await p.waitForFunction(()=>document.querySelector('#selection-fields select').matches(':open'))
+   assert.equal(await select.evaluate(e=>getComputedStyle(e).appearance),'base-select')
+   assert.equal(await select.evaluate(e=>getComputedStyle(e,'::picker(select)').transitionDuration.includes('0.22s')),true)
+   await p.keyboard.press('ArrowDown');await p.keyboard.press('Enter')
+   await p.waitForFunction(()=>!document.querySelector('#selection-fields select').matches(':open'))
+   assert.notEqual(await select.inputValue(),'')
+   await select.click();await p.keyboard.press('Escape')
+   await p.waitForFunction(()=>!document.querySelector('#selection-fields select').matches(':open'))
+  }
+  await p.goto(url+'#/reviews')
+  const detail=p.locator('.customer-review-card details').first(),summary=detail.locator('summary')
+  await summary.waitFor();await summary.press('Enter')
+  assert(await detail.evaluate(e=>e.open))
+  await p.waitForFunction(()=>getComputedStyle(document.querySelector('.customer-review-card details'),'::details-content').opacity==='1')
+  await summary.press('Enter');assert.equal(await detail.evaluate(e=>e.open),false)
+  await p.waitForFunction(()=>getComputedStyle(document.querySelector('.customer-review-card details'),'::details-content').height==='0px')
+  await p.emulateMedia({reducedMotion:'reduce'});await p.goto(url+'#/selection/new');await select.waitFor()
+  assert.equal(await select.evaluate(e=>getComputedStyle(e).appearance),'none')
+  await toggle.click();await filter.waitFor({state:'hidden'})
+  assert.equal(await filter.evaluate(e=>getComputedStyle(e).transitionDuration),'0s')
+  assert.deepEqual(errors,[])
+  console.log('PASS: native keyboard picker, mobile filter, disclosure, reduced motion, offline.')
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

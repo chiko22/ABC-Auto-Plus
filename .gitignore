@@ -1,0 +1,13 @@
+node_modules/
+.vite/
+*.log
+
+/dist-web/
+/.qa-output/
+
+/.fig-audit-local/
+
+/dist/
+*.zip
+.env
+.env.*

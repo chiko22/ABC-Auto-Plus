@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 345">
+ <title>Opel Zafira — схематичная иллюстрация кузова</title>
+ <defs>
+  <linearGradient id="paint" x2=".15" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff"/><stop offset=".37" stop-color="#6c7898"/><stop offset=".72" stop-color="#6c7898"/><stop offset="1" stop-color="#151821"/></linearGradient>
+  <linearGradient id="glass" x2="0.15" y2="1"><stop stop-color="#a7bdcb"/><stop offset=".45" stop-color="#3b535e"/><stop offset=".88" stop-color="#16222b"/></linearGradient>
+  <linearGradient id="rim" x1="0" x2="1" y2="1"><stop stop-color="#f9fafb"/><stop offset=".5" stop-color="#a5b0bc"/><stop offset="1" stop-color="#616c78"/></linearGradient>
+  <radialGradient id="tire"><stop offset=".5" stop-color="#11151c"/><stop offset=".82" stop-color="#2b313a"/><stop offset="1" stop-color="#0e1117"/></radialGradient>
+  <radialGradient id="shadow"><stop stop-color="#29323b" stop-opacity=".42"/><stop offset="1" stop-color="#394550" stop-opacity="0"/></radialGradient>
+  <clipPath id="body"><path d="M63 206 Q70 176 99 165 L133 147 L222 69 Q239 52 268 51 Q465 41 470 46 Q547 52 571 58 L636 135 Q663 146 676 152 Q688 162 692 176 L697 222 Q696 248 672 249 L662 254 Q649 169 586 168 Q523 173 516 256 H285 Q274 170 213 171 Q152 176 143 251 L87 244 Q54 237 63 206Z"/></clipPath>
+ </defs>
+ <ellipse cx="382" cy="297" rx="345" ry="27" fill="url(#shadow)"/>
+ <g transform="translate(213 239)">
+  <circle r="58" fill="url(#tire)" stroke="#191d23" stroke-width="3"/>
+  <circle r="51" fill="none" stroke="#505761" opacity=".73"/>
+  <circle r="44" fill="#222a32" stroke="#aeb6bf" stroke-width="2"/>
+  <circle r="39" fill="#354049" stroke="#121921" stroke-width="2"/>
+  <path d="M-4 -3 L-7 -40 L3 -41 L5 -5Z" transform="rotate(0)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -40 L3 -41 L5 -5Z" transform="rotate(45)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -40 L3 -41 L5 -5Z" transform="rotate(90)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -40 L3 -41 L5 -5Z" transform="rotate(135)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -40 L3 -41 L5 -5Z" transform="rotate(180)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -40 L3 -41 L5 -5Z" transform="rotate(225)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -40 L3 -41 L5 -5Z" transform="rotate(270)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -40 L3 -41 L5 -5Z" transform="rotate(315)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/>
+  <circle r="10" fill="url(#rim)" stroke="#1d242c" stroke-width="2"/><circle r="3.2" fill="#566370"/>
+ </g><g transform="translate(586 239)">
+  <circle r="58" fill="url(#tire)" stroke="#191d23" stroke-width="3"/>
+  <circle r="51" fill="none" stroke="#505761" opacity=".73"/>
+  <circle r="44" fill="#222a32" stroke="#aeb6bf" stroke-width="2"/>
+  <circle r="39" fill="#354049" stroke="#121921" stroke-width="2"/>
+  <path d="M-4 -3 L-7 -40 L3 -41 L5 -5Z" transform="rotate(0)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -40 L3 -41 L5 -5Z" transform="rotate(45)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -40 L3 -41 L5 -5Z" transform="rotate(90)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -40 L3 -41 L5 -5Z" transform="rotate(135)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -40 L3 -41 L5 -5Z" transform="rotate(180)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -40 L3 -41 L5 -5Z" transform="rotate(225)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -40 L3 -41 L5 -5Z" transform="rotate(270)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/><path d="M-4 -3 L-7 -40 L3 -41 L5 -5Z" transform="rotate(315)" fill="url(#rim)" stroke="#202731" stroke-width=".8"/>
+  <circle r="10" fill="url(#rim)" stroke="#1d242c" stroke-width="2"/><circle r="3.2" fill="#566370"/>
+ </g>
+ <path d="M63 206 Q70 176 99 165 L133 147 L222 69 Q239 52 268 51 Q465 41 470 46 Q547 52 571 58 L636 135 Q663 146 676 152 Q688 162 692 176 L697 222 Q696 248 672 249 L662 254 Q649 169 586 168 Q523 173 516 256 H285 Q274 170 213 171 Q152 176 143 251 L87 244 Q54 237 63 206Z" fill="url(#paint)" stroke="#2f353c" stroke-width="2"/>
+ <g clip-path="url(#body)">
+  <path d="M45 174 Q190 132 320 144 Q499 154 710 133 L715 167 Q421 190 45 195Z" fill="#fff" opacity=".17"/>
+  <path d="M57 220 Q358 204 719 192 L719 252 Q587 234 47 246Z" fill="#172433" opacity=".19"/>
+  <path d="M65 240 Q323 255 718 240" stroke="#eaf1f4" stroke-opacity=".52" stroke-width="2.5" fill="none"/>
+  <path d="M87 180 Q287 157 636 149 L682 155" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.3"/>
+  <path d="M83 189 Q181 166 135 156" stroke="#39424b" opacity=".32" stroke-width="1.6" fill="none"/>
+  <path d="M70 222 Q398 216 720 206" stroke="#293743" opacity=".45" stroke-width="2" fill="none"/>
+ </g>
+ <path d="M141 152 L239 70 Q251 58 271 60 L470 56 Q554 64 564 69 L623 135 Q449.6 169 141 152Z" fill="url(#glass)" stroke="#27343e" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M234 82 Q363.6 62 554 75 L601 135 Q491 119 214 137Z" fill="#e5f2f7" opacity=".19"/>
+ <path d="M251 67 L207 157 M377.6 57 L381.6 160 M556 70 L530 157" stroke="#19252c" stroke-width="7" fill="none"/>
+ 
+ <path d="M209 158 Q214 214 221 247 M381.6 160 L373.6 246 M530 157 L557 172" fill="none" stroke="#27343e" opacity=".57" stroke-width="1.6"/>
+ <path d="M336.6 173 h23 M476 171 h20" fill="none" stroke="#f5f7fa" opacity=".60" stroke-width="2.9" stroke-linecap="round"/>
+ <path d="M196 162 q8 -14 24 -11 q10 4 5 10 l-19 4Z" stroke="#243341" stroke-width="1.7" fill="#6c7898"/>
+ <path d="M204 159 l15 -2" stroke="#f4f8fb" opacity=".57" stroke-width="1.3"/>
+ <path d="M74 192 Q100 183 127 177 l22 1 -13 9 -34 11 -23 1Z" fill="#eaedf1" stroke="#434d57" stroke-width="2"/>
+ <path d="M79 195 L130 185" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+ <path d="M641 153 q24-1 40 10 l5 9 -35-3 -12-7Z" fill="#a72230" stroke="#45272e" stroke-width="1.5"/>
+ <path d="M649 160 l34 9" stroke="#ff8590" stroke-width="2.4" stroke-linecap="round"/>
+ <path d="M67 206 q21 -8 58 -5 l-7 14 -49 5Z" fill="#28313b"/>
+ <path d="M77 209 l37 -3 m-36 8 32 -3" fill="none" stroke="#83929e" opacity=".8" stroke-width="1.3"/>
+ <path d="M145 248 Q151 173 213 172 Q271 170 283 252 M518 252 Q527 171 586 169 Q644 169 659 249" stroke="#303941" stroke-width="4" fill="none"/>
+ </svg>
